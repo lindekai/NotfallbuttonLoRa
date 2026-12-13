@@ -56,12 +56,22 @@ Die Zuordnung zu den Rollen (`SOS-01`, `GW-PRAXIS`, `GW-HOME`, `TEST-04`) erfolg
 
 | Komponente | Status | Notizen |
 |---|---|---|
-| LiPo-Akku (neu) | OFFEN – noch nicht beschafft/geprüft | Kapazität, Schutzschaltung, Steckertyp und **Polarität** vor Anschluss prüfen |
-| SOS-Taster | OFFEN | Typ, Größe, Schließer/Öffner |
-| ERM-Vibrationsmotor (iPhone 4 GSM) | OFFEN – Spannung/Strom ZU MESSEN | Nur über MOSFET/Treiber mit Freilaufdiode, nie direkt am GPIO |
-| 3D-Drucker | OFFEN | Modell, Bauraum, Düse, verfügbare Materialien (für `hardware/enclosure/`) |
+| LiPo-Akku (neu) | vorhanden, Maße gemessen | MakerFocus 1100 mAh, 3,7 V, 4,07 Wh (Aufdruck), mit Schutzschaltung. **47 × 28 × 8,5 mm** (ohne Kabel, dickste Stelle). Steckertyp und **Polarität** vor Anschluss prüfen: OFFEN |
+| SOS-Taster | vorhanden, Maße gemessen | Platinentaster **6,5 × 6,5 mm**, Höhe **5 mm** (ohne Pins), Stößel rund **Ø 3,2 mm**. Schließer/Öffner: OFFEN |
+| ERM-Vibrationsmotor (iPhone 4 GSM) | OFFEN – noch nicht vorhanden; Maße, Spannung/Strom ZU MESSEN | Nur über MOSFET/Treiber mit Freilaufdiode, nie direkt am GPIO |
+| 3D-Drucker | PETG möglich | Modell, Bauraum, Düse: OFFEN |
 | Arduino IDE (Version) | OFFEN | |
 | ESP32-Board-Paket / Heltec-Paket (Version) | OFFEN – erst nach Identifikation festlegen | |
+
+## Gemessene Maße für das Gehäuse
+
+Gemessen an einem Board mit Messschieber (2026-12-13); Board noch keiner Kennung B1–B4 zugeordnet. Grundlage für `hardware/enclosure/`.
+
+| Bauteil | Maß | Hinweis |
+|---|---|---|
+| Heltec-Board inkl. OLED | **52 × 26 × 11 mm** (L × B × H) | Länge über USB-Buchse, Höhe ab Tisch bis höchste Stelle |
+| Lage der Anschlüsse | Micro-USB, PRG und RST an einer Schmalseite; U.FL-Buchse an der gegenüberliegenden | laut Foto |
+| Antenne | biegsamer Stab **46 mm** an Koaxkabel **34 mm**, U.FL | laut Foto, mitgeliefert; Frequenzband: OFFEN |
 
 ## Ergebnis Phase 0
 
