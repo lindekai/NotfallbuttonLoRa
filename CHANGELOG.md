@@ -25,6 +25,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - Gehäuse Entwurf 2: Antennendurchmesser, Akkustecker unter der Platine, USB-Höhe und RST gemessen, Displaylage aus Foto; Akkufach mit Kabelraum an der USB-Wand. Hardware-Inventur um Board-Aufdruck (`WiFi_LoRa_32_V2`, `868-915`) und Lage der Anschlüsse ergänzt.
 - `hardware/enclosure/passprobe/`: Passprobe aus Board-Rahmen (Display, USB, RST, Sitz) und Toleranz-Plättchen (Kappe, Taster, Antenne, Einsatz, Schraube) zum schnellen Prüfen vor dem Gehäusedruck.
 - Gateway-Gehäuse mit SMA-Einbaubuchse als Standard (4-mm-Wand, Sechskant-Tasche gegen Mitdrehen), Tülle für die biegsame Antenne bleibt als Option; SMA-Maße in der Inventur.
+- SOS-01-Taster überarbeitet: Leerweg als Parameter `kappe_leerweg`, Kappe je Variante in drei Längen (`kappe_kurz`, `kappe`, `kappe_lang`); A: Kappe 1 mm über dem Muldenboden; A2: Brücke 3 mm hinter dem Taster, Beinchenlöcher statt Schlitze, Tasche unten geschlossen, Deckelrippe hält den Taster, Laschen der Kappe bis unter den Deckel, Tasterachse auf 12 mm.
+- `hardware/enclosure/ansichten/`: 3D-Viewer, Tasterseite (Mechanik-Animation, Schaltplan, Breadboard) und Konzept-Mockups als lokale HTML-Seiten; `render.sh` und `ansichten/viewer_daten.sh` zum Neuerzeugen von Renderbildern und Viewer-Daten.
 
 ### Geändert
 - `README.md` neu gestaltet: Banner, Status-Badges, eingebundene Grafiken, Geräte, Gehäuse, Phasenübersicht, Autor.

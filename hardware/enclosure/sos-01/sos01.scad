@@ -19,6 +19,7 @@ variante = "A2";
 teil = "explosion";
 rueckseite = "clip";       // "clip" | "oese" | "keine" (für Zusammenbau/Explosion)
 attrappen = true;          // Board, Akku, Antenne zur Kontrolle einblenden
+kappe_korr = 0;            // Kappenstiel länger (+) / kürzer (−) in mm; Leerweg = kappe_leerweg − kappe_korr
 
 // ---- Ableitungen -----------------------------------------------------
 kanal   = 5.5;                          // Antennenkanal neben dem Board, Platz für Koaxbogen und Schraubendom
@@ -42,21 +43,24 @@ schrauben = [[7, B - 3.1], [L - 5, 3.1], [L - 5, B - 3.1]];
 
 // Taster A: vorn im Tasterbereich
 ta_x = wand + tasche_l + zone / 2; ta_y = B / 2;
-// Taster A2: Stirnseite
-t2_y = B / 2; t2_z = wand + kappe_loch / 2 + 0.3;
+// Taster A2: Stirnseite. Brücke über dem Motor, Tasche unten mit 0,8 mm Boden
+bruecke_u = wand + motor_h + 0.75;                 // Unterkante Tasterbrücke (7,75)
+t2_y = B / 2; t2_z = bruecke_u + 0.8 + 3.45;       // Tasterachse (12)
 
 // Kettenmaße der Kappe (A, Achse z)
-kA_oben = H - wand + 0.5;               // Kappe 1,5 mm unter der Oberfläche
+kA_oben = H - wand + 1;                 // Kappe 1 mm über Muldenboden, 1 mm unter der Oberfläche
 kA_flansch = H - 4;                     // Unterkante Wand unter der Mulde
 kA_stiel_u = kA_flansch - 1.5 - 4;
-kA_spitze = kA_stiel_u + 1 - 0.2;       // Stößelspitze
+kA_spitze = kA_stiel_u + 1 - kappe_leerweg;   // Stößelspitze
 kA_sockel = kA_spitze - taster_h + 2;   // Oberkante Sockel (Tasche 2 mm tief)
 
 // Kettenmaße der Kappe (A2, Achse x)
 k2_aussen = L + 1;
 k2_stiel_u = L - wand - 1.5 - 2;
-k2_spitze = k2_stiel_u + 1 - 0.2;
+k2_spitze = k2_stiel_u + 1 - kappe_leerweg;
 k2_sockel = k2_spitze - taster_h + 2;   // Stirnfläche der Tasterbrücke
+k2_lasche_u = wand + 3 + 0.3 - t2_z;    // relativ zur Achse: über dem Motorrahmen
+k2_lasche_o = z_innen - 1.2 - t2_z;     // unter dem Deckel (Innenrundung r 1)
 
 // ---- Innenteile ------------------------------------------------------
 module innenteile() {
@@ -80,11 +84,17 @@ module innenteile() {
         // Motortasche an der Rückwand
         rahmen(wand + tasche_l + 2, B - wand - motor_b - 1.5, motor_l + 1, motor_b + 1);
     } else {
-        // Tasterbrücke quer über die Breite, Motor darunter
+        // Tasterbrücke quer über die Breite, Motor darunter. 3 mm hinter der Tasche.
+        // Der obere Teil (über der Trennebene) gehört zum Deckel und hält den Taster von oben.
         difference() {
-            translate([k2_sockel - 3, wand - 0.01, t2_z - 3.45 + 0.7]) cube([3, B - 2 * wand + 0.02, zs - (t2_z - 3.45 + 0.7)]);
+            union() {
+                translate([k2_sockel - 5, wand - 0.01, bruecke_u]) cube([5, B - 2 * wand + 0.02, zs - bruecke_u + 0.01]);
+                translate([k2_sockel - 5, wand - 0.01, zs - 0.01]) cube([5, t2_y + 6 - wand, 2]);
+            }
             translate([k2_sockel - 2, t2_y - 3.45, t2_z - 3.45]) cube([3, 6.9, 6.9]);
-            for (d = [-2.25, 2.25]) translate([k2_sockel - 4, t2_y + d - 0.75, t2_z - 5]) cube([5, 1.5, 10]);
+            // Löcher für die Beinchen (Raster 6,5 × 4,5), in beiden Drehlagen des Tasters
+            for (p = [[2.25, 3.25], [3.25, 2.25]], sy = [-1, 1], sz = [-1, 1])
+                translate([k2_sockel - 6, t2_y + sy * p[0] - 0.8, t2_z + sz * p[1] - 0.8]) cube([5, 1.6, 1.6]);
         }
         rahmen(akku_x + akku_fl + 1.5, B / 2 - (motor_l + 1) / 2, motor_b + 1, motor_l + 1);
     }
@@ -134,18 +144,19 @@ module kappe() {
             union() {
                 translate([0, 0, kA_flansch]) cylinder(d = kappe_d, h = kA_oben - kA_flansch);
                 translate([0, 0, kA_flansch - 1.5]) cylinder(d = 19, h = 1.5);
-                translate([0, 0, kA_stiel_u]) cylinder(d = 5, h = 4.01);
+                translate([0, 0, kA_stiel_u - kappe_korr]) cylinder(d = 5, h = 4.01 + kappe_korr);
             }
-            translate([0, 0, kA_stiel_u - 1]) cylinder(d = fuehrung_d, h = 2);
+            translate([0, 0, kA_stiel_u - kappe_korr - 1]) cylinder(d = fuehrung_d, h = 2);
         }
     } else {
         difference() {
             union() {
                 translate([L - wand, 0, 0]) rotate([0, 90, 0]) cylinder(d = kappe_d, h = k2_aussen - (L - wand));
-                translate([L - wand - 1.5, -10, -6]) cube([1.5, 20, 12]);
-                translate([k2_stiel_u, 0, 0]) rotate([0, 90, 0]) cylinder(d = 5, h = 2.01);
+                // Laschen: 20 breit (Loch 16,4), unten über dem Motorrahmen, oben bis unter den Deckel
+                translate([L - wand - 1.5, -10, k2_lasche_u]) cube([1.5, 20, k2_lasche_o - k2_lasche_u]);
+                translate([k2_stiel_u - kappe_korr, 0, 0]) rotate([0, 90, 0]) cylinder(d = 5, h = 2.01 + kappe_korr);
             }
-            translate([k2_stiel_u - 1, 0, 0]) rotate([0, 90, 0]) cylinder(d = fuehrung_d, h = 2);
+            translate([k2_stiel_u - kappe_korr - 1, 0, 0]) rotate([0, 90, 0]) cylinder(d = fuehrung_d, h = 2);
         }
     }
 }

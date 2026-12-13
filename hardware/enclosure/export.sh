@@ -9,6 +9,9 @@ for v in A A2; do
   for t in vorne hinten kappe clip oese; do
     ex sos-01/sos01.scad "sos01_${v}_${t}.stl" -D "variante=\"$v\"" -D "teil=\"$t\""
   done
+  # Kappen mit kürzerem/längerem Stiel: Leerweg 0,4 bzw. 0 mm statt 0,2
+  ex sos-01/sos01.scad "sos01_${v}_kappe_kurz.stl" -D "variante=\"$v\"" -D 'teil="kappe"' -D 'kappe_korr=-0.2'
+  ex sos-01/sos01.scad "sos01_${v}_kappe_lang.stl" -D "variante=\"$v\"" -D 'teil="kappe"' -D 'kappe_korr=0.2'
 done
 for t in vorne hinten fuss; do
   ex gateway/gateway.scad "gateway_${t}.stl" -D "teil=\"$t\"" -D 'puffer_akku=true'

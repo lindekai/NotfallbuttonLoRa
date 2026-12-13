@@ -1,0 +1,474 @@
+<meta charset="utf-8">
+<title>SOS-Taster SOS-01</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: technisches Datenblatt – schmale Textspalte, Zeichnungen in voller Breite, Messwerte in Mono */
+:root{
+  --bg:#f3f5f4; --paper:#ffffff; --ink:#1d2624; --muted:#5d6b68; --line:#c9d3d0;
+  --petg-h:#e2ece9; --petg-v:#c3dcd6; --petg-stroke:#5e7f78;
+  --cap:#c62828; --switch:#2f3a38; --stem:#8a6d1f;
+  --accent:#0f6f62; --warn:#b45309; --warn-bg:#fdf3e5; --live:#c62828;
+  --f-head:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141a19; --paper:#1b2321; --ink:#e3ebe9; --muted:#9aaba7; --line:#33413e;
+  --petg-h:#2a3835; --petg-v:#36504a; --petg-stroke:#8fb5ad;
+  --cap:#e04848; --switch:#7d8c89; --stem:#d0ad4c;
+  --accent:#4fc1ae; --warn:#f0a24a; --warn-bg:#2c2216; --live:#ff6b6b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141a19; --paper:#1b2321; --ink:#e3ebe9; --muted:#9aaba7; --line:#33413e;
+  --petg-h:#2a3835; --petg-v:#36504a; --petg-stroke:#8fb5ad;
+  --cap:#e04848; --switch:#7d8c89; --stem:#d0ad4c;
+  --accent:#4fc1ae; --warn:#f0a24a; --warn-bg:#2c2216; --live:#ff6b6b; color-scheme:dark}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);margin:0}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2rem;font-weight:600}
+h2{font-size:1.4rem;font-weight:600}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0;max-width:68ch}
+.lead{color:var(--muted);font-size:1.05rem}
+.eyebrow{font:500 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+section{display:grid;gap:14px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px}
+.figure{overflow-x:auto}
+.figure svg{display:block;width:100%;min-width:560px;height:auto}
+.mono,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:500 .9rem var(--f-body);padding:8px 14px;border-radius:5px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+button.primary{background:var(--accent);color:var(--paper)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label{font-size:.9rem;color:var(--muted);display:flex;gap:8px;align-items:center}
+input[type=range]{width:200px;accent-color:var(--cap)}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:5px;padding:8px 12px;min-width:0}
+.stat b{display:block;font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.stat span{font:500 1.05rem var(--f-mono)}
+.stat.on{border-color:var(--live)} .stat.on span{color:var(--live)}
+.gauge{position:relative;height:34px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--bg)}
+.gauge .seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:500 .72rem var(--f-mono);color:var(--muted);white-space:nowrap}
+.gauge .s1{left:0;width:44.44%;border-right:1px dashed var(--line)}
+.gauge .s2{left:44.44%;width:55.56%}
+.gauge .needle{position:absolute;top:0;bottom:0;width:3px;background:var(--cap);left:0}
+.gauge-scale{display:flex;justify-content:space-between;font:400 .72rem var(--f-mono);color:var(--muted)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.note{font-size:.85rem;color:var(--muted)}
+ul.facts{margin:0;padding-left:1.1em;display:grid;gap:6px;max-width:72ch}
+.issues{display:grid;gap:12px}
+.issue{border-left:4px solid var(--warn);background:var(--warn-bg);padding:12px 14px;border-radius:0 5px 5px 0;display:grid;gap:6px}
+.issue h3{color:var(--warn)}
+.issue p{max-width:none}
+.issue.done{border-left-color:var(--accent);background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--accent)}
+.issue.done h3{color:var(--accent)}
+.tag{display:inline-block;font:500 .7rem var(--f-mono);padding:1px 6px;border-radius:3px;border:1px solid currentColor;margin-left:6px;vertical-align:2px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .75rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.num{white-space:nowrap}
+.tablewrap{overflow-x:auto}
+/* SVG */
+svg text{font-family:var(--f-mono);fill:var(--ink)}
+svg .lbl{fill:var(--muted)}
+.ph{fill:var(--petg-h);stroke:var(--petg-stroke)} .pv{fill:var(--petg-v);stroke:var(--petg-stroke)}
+.cap{fill:var(--cap);stroke:var(--cap)} .sw{fill:var(--switch);stroke:var(--switch)} .stem{fill:var(--stem);stroke:var(--stem)}
+.ph,.pv,.cap,.sw,.stem{stroke-width:1;vector-effect:non-scaling-stroke}
+.hidden-edge{fill:none;stroke:var(--muted);stroke-dasharray:4 3;stroke-width:1;vector-effect:non-scaling-stroke}
+.plane{stroke:var(--accent);stroke-dasharray:6 4;stroke-width:1;vector-effect:non-scaling-stroke}
+.lead-line{stroke:var(--muted);stroke-width:.8;fill:none;vector-effect:non-scaling-stroke}
+.dim{stroke:var(--accent);stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
+.warnmark{fill:none;stroke:var(--warn);stroke-width:2;vector-effect:non-scaling-stroke}
+.wire{fill:none;stroke:var(--ink);stroke-width:2}
+.wire.live{stroke:var(--live)}
+.comp{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.dot{fill:var(--ink)}
+.bb{fill:var(--petg-h);stroke:var(--line)}
+.hole{fill:var(--muted);opacity:.45}
+.w-red{stroke:#d33;stroke-width:4;fill:none;stroke-linecap:round}
+.w-blk{stroke:var(--ink);stroke-width:4;fill:none;stroke-linecap:round}
+.w-yel{stroke:#d9a400;stroke-width:4;fill:none;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header style="display:grid;gap:10px">
+  <div class="eyebrow">NotfallbuttonLoRa · SOS-01 · Entwurf 2 · Taster überarbeitet</div>
+  <h1>SOS-Taster: Mechanik und Schaltung</h1>
+  <p class="lead">Der Weg vom Finger bis zum GPIO: wie sich die rote Kappe bewegt und wann der Platinentaster schaltet. Dazu die Verdrahtung und was am Entwurf geändert wurde. Alle Maße kommen aus <span class="mono">lib/masse.scad</span> und <span class="mono">sos-01/sos01.scad</span>.</p>
+</header>
+
+<section>
+  <div class="eyebrow">Hub in Zahlen</div>
+  <h2>So viel bewegt sich die Kappe</h2>
+  <p>Die Kappe drückt über eine kleine Führung direkt auf den Stößel des Platinentasters. Eine Feder in der Kappe gibt es nicht. Die Rückstellung übernimmt der Taster selbst. Der Hub besteht aus zwei Teilen:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Abschnitt</th><th>Weg</th><th>Was passiert</th><th>Herkunft</th></tr></thead>
+    <tbody>
+      <tr><td>Leerweg</td><td class="num">0,20 mm</td><td>Die Kappe hängt am Flansch unter dem Deckel. Zwischen dem Boden der Führungsbohrung und der Stößelspitze bleibt ein Spalt. Erst danach berührt die Kappe den Taster.</td><td>Konstruktion</td></tr>
+      <tr><td>Schaltweg des Tasters</td><td class="num">ca. 0,25 mm</td><td>Der Stößel taucht ein, die Schnappscheibe klickt und der Kontakt schließt. Danach steht der Taster auf Anschlag.</td><td><b>typischer Datenblattwert, am echten Taster OFFEN</b></td></tr>
+      <tr><td>Gesamt</td><td class="num">ca. 0,45 mm</td><td>Man spürt praktisch nur den Klick, keinen langen Tastenweg.</td><td>Summe</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="eyebrow">Animation</div>
+  <h2>Kappe drücken</h2>
+  <div class="sheet" style="display:grid;gap:14px">
+    <div class="controls">
+      <button class="primary" id="btnLong" type="button">2 s halten → SOS</button>
+      <button id="btnShort" type="button">Kurz drücken → Display</button>
+      <label for="slider">Kappenweg von Hand <input id="slider" type="range" min="0" max="0.45" step="0.01" value="0"></label>
+    </div>
+    <div>
+      <div class="gauge" aria-hidden="true"><div class="seg s1">Leerweg 0,20</div><div class="seg s2">Schaltweg ca. 0,25 (typ.)</div><div class="needle" id="needle"></div></div>
+      <div class="gauge-scale"><span>0</span><span>0,20 mm Berührung</span><span>0,45 mm Anschlag im Taster</span></div>
+    </div>
+    <div class="status">
+      <div class="stat"><b>Kappenweg</b><span id="stD">0,00 mm</span></div>
+      <div class="stat"><b>Stößel eingedrückt</b><span id="stS">0,00 mm</span></div>
+      <div class="stat" id="stCbox"><b>Kontakt / GPIO</b><span id="stC">offen · HIGH</span></div>
+      <div class="stat" id="stTbox"><b>Firmware</b><span id="stT">Ruhe</span></div>
+    </div>
+  </div>
+
+  <div class="sheet" style="display:grid;gap:8px">
+      <h3>Variante A: Taster vorn in der Mulde</h3>
+      <div class="figure"><svg id="svgA" viewBox="-40 -1 80 28.5" role="img" aria-label="Schnitt durch Variante A: Boden mit Tastersockel, Platinentaster, rote Kappe mit Flansch unter dem Deckel, Mulde Ø 22"></svg></div>
+      <p class="note">Schnitt quer durch die Tastermitte, Maßstab 1:1 zur Zeichnung. Der Hub ist echt dargestellt und deshalb hier kaum zu sehen. Die Lupe unten zeigt ihn vergrößert.</p>
+  </div>
+  <div class="two">
+    <div class="sheet" style="display:grid;gap:8px">
+      <h3>Lupe: Stößelspitze · <span class="mono" id="gapTxt">Spalt 0,20 mm</span></h3>
+      <div class="figure"><svg id="svgL" viewBox="-3.2 8.6 6.4 3" style="min-width:280px" role="img" aria-label="Vergrößerung der Stößelspitze mit 0,2 mm Leerweg"></svg></div>
+      <p class="note">Ca. 25-fach vergrößert. Gelb ist der Stößel, rot die Kappe mit der Führungsbohrung Ø 3,4. Die Kette ist bei A2 genauso aufgebaut, nur liegt sie dort waagerecht.</p>
+    </div>
+    <ul class="facts">
+    <li><b>Ruhelage:</b> Der Flansch (A: Ø 19, A2: Laschen 20 × 12) liegt innen am Deckel bzw. an der Stirnwand an. Dadurch kann die Kappe nicht herausfallen. Sie wird von innen eingesetzt, bevor das Gehäuse geschlossen wird.</li>
+    <li><b>Lage der Kappe:</b> A: Kappenoberseite 1 mm unter der Gehäuseoberfläche und 1 mm über dem Muldenboden. A2: Die Kappe steht 1 mm aus der Stirnfläche und bleibt 2 mm hinter den Rippenspitzen. Beides schützt vor versehentlichem Auslösen.</li>
+    <li><b>Kraftweg:</b> Finger → Kappe → Stößel → Tastergehäuse → Sockel (A) bzw. Brücke (A2) → Boden. Der Taster selbst ist der Endanschlag.</li>
+    <li><b>Auslösen</b> macht die Firmware: Erst ein Druck von mindestens 2 s löst den stillen SOS aus. Ein kurzer Druck schaltet nur das Display ein. Deshalb reicht ein kleiner Hub.</li>
+  </ul>
+  </div>
+
+  <div class="sheet" style="display:grid;gap:8px">
+    <h3>Variante A2: Taster an der Stirnseite</h3>
+    <div class="figure"><svg id="svgB" viewBox="40 -1 42 28.5" role="img" aria-label="Längsschnitt durch Variante A2: Tasterbrücke, Platinentaster, rote Kappe in der Stirnwand, Rippen seitlich"></svg></div>
+    <div class="two" style="align-items:center">
+      <div class="figure"><svg id="svgF" viewBox="-19 -1.5 38 27" style="min-width:300px" role="img" aria-label="Stirnwand von innen: Loch Ø 16,4, Laschen 20 × 16,5 überdecken die Wand links, rechts und oben"></svg></div>
+      <div style="display:grid;gap:8px">
+        <h3>Warum die Kappe nicht herausfällt</h3>
+        <p class="note">Ansicht von innen auf die Stirnwand. Die Laschen sind <b>20 mm breit</b>, das Loch hat nur <b>Ø 16,4</b>. Links und rechts liegen sie also je <b>1,8 mm</b> auf der Wand auf (grün markiert). Nach oben reichen sie bis knapp unter den Deckel und liegen dort ebenfalls auf. Nach unten enden sie über dem Motorrahmen. Ein runder Flansch Ø 19 wie bei A geht nicht, weil der Boden zu nah an der Kappe liegt.</p>
+        <p class="note">Verdrehen lässt sich die Kappe nur um wenige Grad, dann stoßen die oberen Ecken an den Deckel. Geprüft im Modell: Die Kappe wurde 1 mm nach außen verschoben und überschneidet sich dabei mit der Stirnwand. In Ruhelage berührt sie das Gehäuse nicht.</p>
+        <p class="note">Beim Zusammenbau ist das Loch im Boden oben offen, bis der Deckel drauf ist. Die Kappe also erst einsetzen, wenn der Boden flach liegt, und den Deckel direkt aufsetzen.</p>
+      </div>
+    </div>
+    <p class="note">Längsschnitt durch die Gehäusemitte. Die Tasterachse liegt 12 mm über der Unterseite. Die Kappe wird nach links gedrückt. Die Rippen sitzen seitlich (y ± 13) und liegen hinter der Schnittebene, deshalb sind sie gestrichelt.</p>
+  </div>
+
+
+
+</section>
+
+<section>
+  <div class="eyebrow">Prüfung des Entwurfs</div>
+  <h2>Was geändert wurde und was offen ist</h2>
+  <p>Diese Punkte sind beim Nachrechnen der Maßkette aufgefallen. Die ersten drei sind im Modell umgesetzt (<span class="mono">sos-01/sos01.scad</span>, <span class="mono">lib/masse.scad</span>).</p>
+  <div class="issues">
+    <div class="issue done">
+      <h3>Leerweg einstellbar, Kappe in drei Längen<span class="tag">umgesetzt</span></h3>
+      <p>Der Leerweg von 0,2 mm ist kleiner als die Drucktoleranz der ganzen Kette (Sockel bzw. Brücke, Boden, Falz, Deckel, Kappe). Ist die Kette zu lang, drückt die Kappe dauerhaft auf den Taster. Das wäre <b>Daueralarm</b>. Deshalb gibt es jetzt <span class="mono">kappe_leerweg</span> in <span class="mono">masse.scad</span> und drei Kappen je Variante:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Datei</th><th>Stiel</th><th>Leerweg</th><th>Nehmen, wenn …</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">sos01_*_kappe_kurz.stl</td><td class="num">−0,2 mm</td><td class="num">0,4 mm</td><td>die normale Kappe den Taster schon ohne Druck auslöst</td></tr>
+          <tr><td class="mono">sos01_*_kappe.stl</td><td class="num">±0</td><td class="num">0,2 mm</td><td>Standard</td></tr>
+          <tr><td class="mono">sos01_*_kappe_lang.stl</td><td class="num">+0,2 mm</td><td class="num">0 mm</td><td>die normale Kappe klappert oder einen langen Leerweg hat</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Prüfen:</b> Gehäuse mit Taster zuschrauben. Die Kappe darf nicht auslösen, wenn man sie nicht berührt, und muss beim Drücken deutlich klicken.</p>
+    </div>
+    <div class="issue done">
+      <h3>A2: Brücke verstärkt, Taster rundum gefasst<span class="tag">umgesetzt</span></h3>
+      <p>Hinter dem Taster sind jetzt 3 mm statt 1 mm. Die Gehäuselänge bleibt gleich, zum Akkuanschlag bleibt 1,1 mm Luft. Statt durchgehender Schlitze gibt es acht kleine Löcher für die Beinchen, passend für beide Drehlagen des Tasters. Die Tasche hat unten einen Boden von 0,8 mm. Oben hält eine Rippe im Deckel den Taster. Dafür liegt die Tasterachse 1,5 mm höher als vorher (12 mm statt 10,5 mm). Der Motor-Platzhalter darunter bleibt frei. Die Laschen der Kappe reichen jetzt bis unter den Deckel.</p>
+    </div>
+    <div class="issue done">
+      <h3>A: Kappe 1 mm über dem Muldenboden<span class="tag">umgesetzt</span></h3>
+      <p>Vorher waren es 0,5 mm. Gedrückt wären davon nur ca. 0,05 mm übrig geblieben. Jetzt steht die Kappe 1 mm über dem Muldenboden und liegt weiterhin 1 mm unter der Gehäuseoberfläche.</p>
+    </div>
+    <div class="issue">
+      <h3>Kein Anschlag außer dem Taster<span class="tag">offen</span></h3>
+      <p>Im Notfall drückt man kräftig. Die ganze Fingerkraft geht in den kleinen Platinentaster. Wie viel er dauerhaft aushält, steht im Datenblatt (<b>OFFEN</b>). Einen festen Anschlag ergänzen wir erst, wenn der Taster im Probedruck nachgibt oder sich schwammig anfühlt. Er müsste trotz Toleranz so liegen, dass der Taster noch sicher schaltet.</p>
+    </div>
+    <div class="issue">
+      <h3>Klick ist hörbar<span class="tag">offen</span></h3>
+      <p>Normale Platinentaster klicken. Leise, aber in einem ruhigen Raum hörbar. Das passt nicht ganz zum stillen Alarm. Es gibt Taster in derselben Bauform, die leise schalten (meist als „silent“ bezeichnet). Am Gehäuse müsste dafür nichts geändert werden.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Elektrik</div>
+  <h2>Schaltplan</h2>
+  <p>Der Taster schaltet einen GPIO gegen GND. Ohne Druck hält ein Pull-up-Widerstand den Eingang auf HIGH. Beim Drücken zieht der Taster ihn auf LOW. So arbeitet auch der PRG-Taster auf dem Board. Der Eingang muss das Board aus dem Tiefschlaf wecken können. Dafür braucht er einen RTC-fähigen GPIO.</p>
+  <div class="sheet figure"><svg id="svgS" viewBox="0 0 640 270" role="img" aria-label="Schaltplan: 3V3 über R1 10 kOhm an GPIO, Taster S1 vom GPIO nach GND, optional C1 100 nF parallel zum Taster"></svg></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Bauteil</th><th>Wert</th><th>Zweck</th><th>Stand</th></tr></thead>
+    <tbody>
+      <tr><td>S1 SOS-Taster</td><td class="num">6,5 × 6,5 × 5 mm</td><td>Schließer zwischen GPIO und GND</td><td>vorhanden; ob Schließer: <b>OFFEN</b>, mit dem Durchgangsprüfer messen</td></tr>
+      <tr><td>R1 Pull-up</td><td class="num">10 kΩ</td><td>hält den GPIO in Ruhe auf HIGH. Der interne Pull-up des ESP32 kann ihn ersetzen. Mit R1 hängt die Funktion aber nicht von der Firmware-Einstellung im Tiefschlaf ab.</td><td>Vorschlag</td></tr>
+      <tr><td>C1</td><td class="num">100 nF</td><td>glättet Prellen und Störspitzen. Die Firmware entprellt ohnehin, weil sie auf 2 s wartet.</td><td>optional</td></tr>
+      <tr><td>GPIO</td><td class="num">GPIO 32 oder 33</td><td>RTC-fähig, also Wecken aus dem Tiefschlaf möglich, und interner Pull-up vorhanden. Nicht GPIO 12, sonst startet das Board mit Pull-up nicht. Nicht GPIO 34–39, die haben keinen internen Pull-up. Nicht GPIO 0, das ist der PRG-/Boot-Taster.</td><td><b>OFFEN</b>: gegen Heltec-V2-Schaltplan und Belegung von LoRa und OLED prüfen</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="eyebrow">Aufbau zum Testen</div>
+  <h2>Breadboard und Tasterbeinchen</h2>
+  <div class="two">
+    <div class="sheet figure"><svg id="svgBB" viewBox="0 0 560 250" role="img" aria-label="Breadboard: Taster über der Mittelrinne, rotes Kabel 3V3 zum Widerstand, gelbes Kabel GPIO, schwarzes Kabel GND an das diagonale Beinchen"></svg></div>
+    <div class="sheet figure"><svg id="svgPins" viewBox="0 0 240 230" style="min-width:220px" role="img" aria-label="Platinentaster von oben mit vier Beinchen, diagonale Beinchen 1 und 3 verwendet"></svg></div>
+  </div>
+  <ul class="facts">
+    <li><b>Vier Beinchen, zwei Kontakte:</b> Je zwei Beinchen sind im Taster fest verbunden. Welche das sind, zeigt der Durchgangsprüfer: Die Paare piepen schon ohne Druck. <b>Diagonal gegenüberliegende Beinchen</b> verbindet der Taster nur beim Drücken. Mit ihnen ist der Anschluss nie falsch.</li>
+    <li><b>Breadboard:</b> Den Taster über die Mittelrinne setzen, damit die vier Beinchen nicht kurzgeschlossen sind. GND des Boards an Beinchen 3, den GPIO an Beinchen 1, R1 von 3V3 an Beinchen 1.</li>
+    <li><b>Im Gehäuse:</b> Kein Breadboard. Zwei dünne Litzen (GPIO, GND) an die diagonalen Beinchen löten und mit Schrumpfschlauch isolieren. Die Beinchen gehen durch die Schlitze im Sockel bzw. in der Brücke. R1 entweder mit an das Beinchen löten oder weglassen und den internen Pull-up verwenden.</li>
+    <li><b>Sicherheit:</b> Erst testen, wenn die Antenne angeschlossen ist. Der Taster ist beim Anschließen der erste Schritt, vor Akku und Motor (siehe Hardware-Inventur).</li>
+  </ul>
+</section>
+
+<section>
+  <div class="eyebrow">Zu entscheiden</div>
+  <h2>Noch offen</h2>
+  <ul class="facts">
+    <li>Soll es ein leiser Taster werden, oder reicht der vorhandene?</li>
+    <li>Ob der vorhandene Taster ein Schließer ist und welche Beinchen verbunden sind, kannst du mit dem Durchgangsprüfer in einer Minute messen.</li>
+  </ul>
+</section>
+</div>
+
+<script>
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+  // Koordinaten: Zeichnung in mm, Y = 26 - z (z nach oben)
+  const Y=z=>26-z;
+  const pts=a=>a.map(p=>p[0]+","+Y(p[1])).join(" ");
+  const poly=(par,cls,a)=>el("polygon",{class:cls,points:pts(a)},par);
+  const rect=(par,cls,x0,z0,x1,z1)=>el("rect",{class:cls,x:Math.min(x0,x1),y:Y(Math.max(z0,z1)),width:Math.abs(x1-x0),height:Math.abs(z1-z0)},par);
+  const mirror=a=>a.map(p=>[-p[0],p[1]]);
+  function label(par,x,z,ax,az,txt,anchor,fs){el("polyline",{class:"lead-line",points:`${ax},${Y(az)} ${x},${Y(z)}`},par);el("text",{x:x+(anchor==="end"?-0.4:0.4),y:Y(z)+fs*0.35,"font-size":fs,"text-anchor":anchor||"start",class:"lbl"},par,txt);}
+
+  // ---------- Variante A ----------
+  const capAPts=[[-2.5,15.5],[-1.7,15.5],[-1.7,16.5],[1.7,16.5],[1.7,15.5],[2.5,15.5],[2.5,19.5],[9.5,19.5],[9.5,21],[8,21],[8,23.5],[-8,23.5],[-8,21],[-9.5,21],[-9.5,19.5],[-2.5,19.5]].map(p=>[p[0],p[1]===23.5?24:p[1]]);
+  const lidR=[[16.25,15.5],[18.25,15.5],[18.25,25],[11,25],[11,23],[8.2,23],[8.2,21],[12,21],[12,23],[16.25,23]];
+  function drawA(svg,withLabels){
+    const g=el("g",{},svg);
+    poly(g,"ph",[[-18.25,0],[18.25,0],[18.25,15.5],[16.25,15.5],[16.25,2],[-16.25,2],[-16.25,15.5],[-18.25,15.5]]);
+    poly(g,"ph",[[-5,2],[5,2],[5,13.3],[3.45,13.3],[3.45,11.3],[-3.45,11.3],[-3.45,13.3],[-5,13.3]]);
+    poly(g,"pv",lidR); poly(g,"pv",mirror(lidR));
+    const stem=el("g",{},g); rect(stem,"stem",-1.6,14.3,1.6,16.3);
+    rect(g,"sw",-3.25,11.3,3.25,14.8);
+    const cap=el("g",{},g); poly(cap,"cap",capAPts);
+    if(withLabels){
+      el("line",{class:"plane",x1:-24,y1:Y(15.5),x2:24,y2:Y(15.5)},g);
+      el("text",{x:-39.5,y:Y(15.5)+1.4,"font-size":1.1,class:"lbl"},g,"Trennebene");
+      el("line",{class:"hidden-edge",x1:-11,y1:Y(25),x2:11,y2:Y(25)},g);
+      const fs=1.1;
+      label(g,22,25.8,6,23.5,"Kappe Ø16","start",fs);
+      label(g,22,21.6,9.2,20.3,"Flansch Ø19, unverlierbar","start",fs);
+      label(g,22,18.6,15,22,"Deckel mit Mulde Ø22","start",fs);
+      label(g,-22,19.5,-2.2,17.2,"Kappenstiel Ø5","end",fs);
+      label(g,-22,17.4,-1.2,16.1,"Führung Ø3,4 auf Stößel","end",fs);
+      label(g,-22,12.6,-3,13,"Platinentaster 6,5×6,5","end",fs);
+      label(g,22,9,4.5,8,"Sockel, Tasche 2 tief","start",fs);
+      label(g,22,4.5,10,1,"Boden (hinten)","start",fs);
+    }
+    return {cap,stem,pressAxis:"y"};
+  }
+
+  // ---------- Variante A2 ----------
+  function drawB(svg){
+    const g=el("g",{},svg);
+    poly(g,"ph",[[40,0],[68,0],[68,3.8],[66,3.8],[66,2],[40,2]]);
+    poly(g,"pv",[[40,23],[66,23],[66,20.2],[68,20.2],[68,25],[40,25]]);
+    // Brücke 5 mm (3 mm hinter der Tasche), Tasche unten mit 0,8 mm Boden, Deckelrippe darüber
+    poly(g,"ph",[[55.3,7.75],[60.3,7.75],[60.3,8.55],[58.3,8.55],[58.3,15.45],[60.3,15.45],[60.3,15.5],[55.3,15.5]]);
+    rect(g,"pv",55.3,15.5,60.3,17.5);
+    el("rect",{class:"hidden-edge",x:54.5,y:Y(7),width:9,height:5},g);
+    el("text",{x:54.9,y:Y(4.2),"font-size":0.6,class:"lbl"},g,"Motor (Platzh.)");
+    el("rect",{class:"hidden-edge",x:67,y:Y(22),width:4,height:19},g);
+    const stem=el("g",{},g); rect(stem,"stem",61.3,10.4,63.3,13.6);
+    rect(g,"sw",58.3,8.75,61.8,15.25);
+    const cap=el("g",{},g);
+    poly(cap,"cap",[[62.5,9.5],[64.5,9.5],[64.5,5.3],[66,5.3],[66,4],[69,4],[69,20],[66,20],[66,21.8],[64.5,21.8],[64.5,14.5],[62.5,14.5],[62.5,13.7],[63.5,13.7],[63.5,10.3],[62.5,10.3]]);
+    el("line",{class:"plane",x1:42,y1:Y(15.5),x2:76,y2:Y(15.5)},g);
+    el("text",{x:40.4,y:Y(15.5)-0.4,"font-size":0.6,class:"lbl"},g,"Trennebene");
+    const fs=0.6;
+    label(g,72.5,24.5,68.8,18,"Kappe Ø16","start",fs);
+    label(g,72.5,22.5,65.3,21,"Laschen bis Deckel","start",fs);
+    label(g,72.5,13,70.5,13,"Rippe (seitlich)","start",fs);
+    label(g,72.5,10.5,63.8,12,"Führung Ø3,4","start",fs);
+    label(g,72.5,4,67,2.8,"Stirnwand, Loch Ø16,4","start",fs);
+    label(g,52.5,20.5,57.5,16.8,"Deckelrippe hält Taster oben","end",fs);
+    label(g,52.5,14,56.5,13,"Brücke 3 mm hinter Taster","end",fs);
+    label(g,52.5,11.5,59.5,12,"Platinentaster","end",fs);
+    label(g,52.5,9.2,59.5,8.15,"Tasche unten 0,8 mm Boden","end",fs);
+    return {cap,stem,pressAxis:"x"};
+  }
+
+  const A=drawA(document.getElementById("svgA"),true);
+  const L=drawA(document.getElementById("svgL"),false);
+  // Lupe: Maßtext
+  const svgL=document.getElementById("svgL");
+  const gapTxt=document.getElementById("gapTxt");
+  const B=drawB(document.getElementById("svgB"));
+  (function(){
+    const s=document.getElementById("svgF"), g=el("g",{},s), fs=1.0;
+    el("rect",{class:"ph",x:-18.25,y:Y(15.5),width:36.5,height:15.5},g);
+    el("rect",{class:"pv",x:-18.25,y:Y(25),width:36.5,height:9.5},g);
+    el("rect",{x:-16.25,y:Y(23),width:32.5,height:21,fill:"var(--bg)",opacity:0.55},g);
+    const m=el("mask",{id:"mF"},s); el("rect",{x:-20,y:-2,width:40,height:30,fill:"#fff"},m); el("circle",{cx:0,cy:Y(12),r:8.2,fill:"#000"},m);
+    el("circle",{cx:0,cy:Y(12),r:8.2,fill:"var(--paper)",stroke:"var(--petg-stroke)","stroke-width":1,"vector-effect":"non-scaling-stroke"},g);
+    el("rect",{class:"cap",x:-10,y:Y(21.8),width:20,height:16.5,opacity:0.35},g);
+    el("rect",{x:-10,y:Y(21.8),width:20,height:16.5,fill:"var(--accent)",mask:"url(#mF)"},g);
+    el("circle",{class:"cap",cx:0,cy:Y(12),r:2.5},g);
+    el("line",{class:"plane",x1:-18.25,y1:Y(15.5),x2:18.25,y2:Y(15.5)},g);
+    el("text",{x:0,y:Y(24)+0.35,"font-size":fs,"text-anchor":"middle",class:"lbl"},g,"Deckel");
+    el("text",{x:0,y:Y(1)+0.35,"font-size":fs,"text-anchor":"middle",class:"lbl"},g,"Boden");
+    el("text",{x:0,y:Y(19.4),"font-size":fs,"text-anchor":"middle",class:"lbl"},g,"Loch Ø16,4");
+    el("text",{x:0,y:Y(6.6),"font-size":fs,"text-anchor":"middle"},g,"Laschen 20 × 16,5");
+    el("text",{x:-17.6,y:Y(15.5)-0.4,"font-size":0.8,class:"lbl"},g,"Trennebene");
+  })();
+
+  // ---------- Schaltplan ----------
+  const S=document.getElementById("svgS");
+  function sch(){
+    const g=el("g",{},S), t=(x,y,s,o)=>el("text",Object.assign({x,y,"font-size":13},o||{}),g,s);
+    el("rect",{class:"comp",x:20,y:30,width:180,height:210,rx:6},g);
+    t(36,58,"Heltec WiFi LoRa 32 V2",{"font-size":12,"font-weight":"500"});
+    t(36,78,"(ESP32)",{"font-size":12,class:"lbl"});
+    [["3V3",80],["GPIO 32/33 *",140],["GND",210]].forEach(([n,y])=>{el("circle",{class:"dot",cx:200,cy:y,r:4},g);t(192,y+4,n,{"text-anchor":"end"});});
+    el("polyline",{class:"wire",points:"200,80 330,80 330,96"},g);
+    el("rect",{class:"comp",x:320,y:96,width:20,height:30},g);
+    t(350,108,"R1 10 kΩ");t(350,124,"Pull-up (optional)",{class:"lbl","font-size":11});
+    el("polyline",{class:"wire",points:"330,126 330,140"},g);
+    const w1=el("polyline",{class:"wire",points:"200,140 330,140 470,140 470,160"},g);
+    el("circle",{class:"dot",cx:330,cy:140,r:4},g);
+    // C1
+    el("polyline",{class:"wire",points:"330,140 330,168"},g);
+    el("line",{class:"wire",x1:314,y1:168,x2:346,y2:168},g);
+    el("line",{class:"wire",x1:314,y1:177,x2:346,y2:177},g);
+    el("polyline",{class:"wire",points:"330,177 330,210"},g);
+    t(250,176,"C1 100 nF",{"text-anchor":"end"});t(250,192,"optional",{class:"lbl","font-size":11,"text-anchor":"end"});
+    // Schalter
+    el("circle",{class:"dot",cx:470,cy:160,r:3},g);
+    const lever=el("line",{class:"wire",x1:470,y1:160,x2:492,y2:190},g);
+    el("circle",{class:"dot",cx:470,cy:194,r:3},g);
+    el("line",{class:"wire",x1:478,y1:176,x2:500,y2:176},g);
+    el("line",{class:"wire",x1:500,y1:168,x2:500,y2:184},g);
+    t(512,172,"S1 SOS-Taster");t(512,188,"Schließer",{class:"lbl","font-size":11});
+    const w2=el("polyline",{class:"wire",points:"470,194 470,210 330,210 200,210"},g);
+    el("circle",{class:"dot",cx:330,cy:210,r:4},g);
+    // Masse-Symbol
+    el("polyline",{class:"wire",points:"470,210 470,226"},g);
+    el("line",{class:"wire",x1:456,y1:226,x2:484,y2:226},g);el("line",{class:"wire",x1:461,y1:232,x2:479,y2:232},g);el("line",{class:"wire",x1:466,y1:238,x2:474,y2:238},g);
+    t(228,262,"* GPIO-Wahl OFFEN: gegen Heltec-V2-Schaltplan prüfen",{class:"lbl","font-size":11});
+    t(560,140,"HIGH = Ruhe",{"font-size":11,class:"lbl","text-anchor":"end"});
+    return {w1,w2,lever};
+  }
+  const SC=sch();
+
+  // ---------- Breadboard ----------
+  (function(){
+    const s=document.getElementById("svgBB"), g=el("g",{},s);
+    el("rect",{class:"comp",x:10,y:16,width:150,height:218,rx:6},g);
+    el("text",{x:22,y:40,"font-size":12,"font-weight":"500"},g,"Heltec V2");
+    el("text",{x:22,y:56,"font-size":11,class:"lbl"},g,"Pinleiste");
+    const pins=[["3V3",90,"w-red"],["GPIO",140,"w-yel"],["GND",190,"w-blk"]];
+    pins.forEach(([n,y])=>{el("rect",{x:144,y:y-5,width:10,height:10,fill:"var(--switch)"},g);el("text",{x:138,y:y+4,"font-size":12,"text-anchor":"end"},g,n);});
+    el("rect",{class:"bb",x:200,y:16,width:350,height:218,rx:6},g);
+    const x0=215,dx=16,yT=[44,60,76,92,108],yB=[148,164,180,196,212];
+    for(let c=0;c<21;c++){[...yT,...yB].forEach(y=>el("circle",{class:"hole",cx:x0+c*dx,cy:y,r:2.4},g));}
+    el("rect",{x:200,y:122,width:350,height:12,fill:"var(--line)"},g);
+    // Taster über der Rinne: Spalten 12 und 15, Reihen 108 und 148
+    const cx1=x0+12*dx, cx2=x0+15*dx;
+    el("rect",{x:cx1-6,y:100,width:cx2-cx1+12,height:56,rx:4,fill:"var(--switch)"},g);
+    el("circle",{cx:(cx1+cx2)/2,cy:128,r:11,fill:"var(--stem)"},g);
+    [[cx1,108,"1"],[cx2,108,"2"],[cx2,148,"3"],[cx1,148,"4"]].forEach(([x,y,n])=>{el("circle",{cx:x,cy:y,r:3.4,fill:"var(--paper)",stroke:"var(--ink)"},g);el("text",{x:x+(x===cx1?-9:9),y:y+(y<128?-6:14),"font-size":11,"text-anchor":"middle"},g,n);});
+    // R1 von 3V3-Spalte (Spalte 6, oben) zu Beinchen 1 (Spalte 12, oben)
+    const rX=x0+6*dx;
+    el("path",{class:"w-red",d:`M154 90 C180 90 ${rX-20} 44 ${rX} 44`},g);
+    el("line",{stroke:"var(--muted)",x1:rX,y1:60,x2:cx1,y2:60,"stroke-width":2},g);
+    el("rect",{x:rX+30,y:54,width:38,height:12,rx:5,fill:"#d9c7a3",stroke:"var(--ink)"},g);
+    el("text",{x:rX+49,y:52,"font-size":11,"text-anchor":"middle"},g,"R1 10 kΩ");
+    el("line",{stroke:"var(--muted)",x1:rX,y1:44,x2:rX,y2:60,"stroke-width":2},g);
+    // GPIO zu Spalte 12 oben (Reihe 76)
+    el("path",{class:"w-yel",d:`M154 140 C190 140 ${cx1-40} 76 ${cx1} 76`},g);
+    // GND an Beinchen 3 (Spalte 15 unten, Reihe 196)
+    el("path",{class:"w-blk",d:`M154 190 C200 230 ${cx2-30} 196 ${cx2} 196`},g);
+    el("text",{x:375,y:246,"font-size":11,class:"lbl","text-anchor":"middle"},g,"Spalten oben/unten sind je 5 Löcher verbunden");
+  })();
+
+  // ---------- Beinchen ----------
+  (function(){
+    const s=document.getElementById("svgPins"), g=el("g",{},s);
+    el("text",{x:120,y:18,"font-size":12,"text-anchor":"middle","font-weight":"500"},g,"Taster von oben");
+    el("rect",{x:60,y:40,width:120,height:120,rx:6,fill:"var(--switch)"},g);
+    el("circle",{cx:120,cy:100,r:30,fill:"var(--stem)"},g);
+    const P=[[48,58,"1"],[192,58,"2"],[192,142,"3"],[48,142,"4"]];
+    P.forEach(([x,y,n],i)=>{const used=(n==="1"||n==="3");el("rect",{x:x-8,y:y-5,width:16,height:10,fill:used?"var(--cap)":"var(--muted)"},g);el("text",{x:x+(x<120?-14:14),y:y+4,"font-size":13,"text-anchor":"middle"},g,n);});
+    el("line",{x1:48,y1:58,x2:192,y2:142,stroke:"var(--cap)","stroke-dasharray":"5 4","stroke-width":2},g);
+    el("text",{x:120,y:184,"font-size":11,"text-anchor":"middle"},g,"1 und 3 diagonal: schaltet sicher");
+    el("text",{x:120,y:202,"font-size":11,"text-anchor":"middle",class:"lbl"},g,"feste Paare: mit Durchgangsprüfer");
+    el("text",{x:120,y:218,"font-size":11,"text-anchor":"middle",class:"lbl"},g,"bestimmen (OFFEN)");
+  })();
+
+  // ---------- Zustand ----------
+  const MAXD=0.45, GAP=0.2, CONTACT=0.40;
+  const fmt=v=>v.toFixed(2).replace(".",",");
+  const $=id=>document.getElementById(id);
+  let holdStart=null, fwText="Ruhe", lastLong=false;
+  function setD(d){
+    const s=Math.max(0,d-GAP);
+    [A,L].forEach(o=>{o.cap.setAttribute("transform",`translate(0 ${d})`);o.stem.setAttribute("transform",`translate(0 ${s})`);});
+    B.cap.setAttribute("transform",`translate(${-d} 0)`);B.stem.setAttribute("transform",`translate(${-s} 0)`);
+    $("needle").style.left=`calc(${(d/MAXD)*100}% - ${d>=MAXD?3:0}px)`;
+    $("stD").textContent=fmt(d)+" mm"; $("stS").textContent=fmt(s)+" mm";
+    gapTxt.textContent=d<GAP?`Spalt ${fmt(GAP-d)} mm`:"Kappe berührt Stößel";
+    const on=d>=CONTACT;
+    $("stC").textContent=on?"geschlossen · LOW":"offen · HIGH";
+    $("stCbox").classList.toggle("on",on);
+    SC.w1.classList.toggle("live",on);SC.w2.classList.toggle("live",on);
+    SC.lever.setAttribute("x2",on?470:492);SC.lever.setAttribute("y2",on?194:190);
+    const now=performance.now();
+    if(on){ if(holdStart===null)holdStart=now; const h=(now-holdStart)/1000; fwText=h>=2?"SOS ausgelöst (still)":`gedrückt ${h.toFixed(1).replace(".",",")} s`; lastLong=h>=2; }
+    else if(holdStart!==null){ fwText=lastLong?"SOS gesendet":"Display ca. 10 s an"; holdStart=null; }
+    $("stT").textContent=fwText; $("stTbox").classList.toggle("on",on&&lastLong);
+  }
+  setD(0);
+
+  const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let anim=null;
+  function run(holdMs){
+    if(anim)cancelAnimationFrame(anim);
+    lastLong=false; fwText="Ruhe";
+    const ramp=reduce?0:180, t0=performance.now(), total=ramp*2+holdMs;
+    function step(now){
+      const t=now-t0; let d;
+      if(t<ramp)d=MAXD*t/ramp; else if(t<ramp+holdMs)d=MAXD; else if(t<total)d=MAXD*(1-(t-ramp-holdMs)/ramp); else d=0;
+      $("slider").value=d; setD(d);
+      if(t<total)anim=requestAnimationFrame(step); else {anim=null; setD(0);}
+    }
+    anim=requestAnimationFrame(step);
+  }
+  $("btnLong").addEventListener("click",()=>run(2400));
+  $("btnShort").addEventListener("click",()=>run(500));
+  $("slider").addEventListener("input",e=>{if(anim){cancelAnimationFrame(anim);anim=null;} setD(parseFloat(e.target.value));});
+})();
+</script>

@@ -1,0 +1,268 @@
+<meta charset="utf-8">
+<title>Gehäuse SOS-01 und Gateways in 3D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: Werkbank – große 3D-Bühne, darunter Steuerung, daneben Steckbrief des gewählten Modells */
+:root{
+  --bg:#f4f8f7; --paper:#ffffff; --fg:#12302e; --muted:#4f6866; --line:#cfdedb;
+  --primary:#0b6e69; --primary-soft:#d9eeeb; --alarm:#c62828;
+  --amber:#8a5200; --amber-soft:#fff1d6; --stage:#e7efed;
+  --f-display:"Archivo",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --f-body:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1a1a; --paper:#132423; --fg:#e4f1ef; --muted:#9db8b5; --line:#28403e;
+  --primary:#3fb9b0; --primary-soft:#173a37; --alarm:#ff6b6b;
+  --amber:#f0b55a; --amber-soft:#33240a; --stage:#10201f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1a1a; --paper:#132423; --fg:#e4f1ef; --muted:#9db8b5; --line:#28403e;
+  --primary:#3fb9b0; --primary-soft:#173a37; --alarm:#ff6b6b;
+  --amber:#f0b55a; --amber-soft:#33240a; --stage:#10201f; color-scheme:dark}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--f-body)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:22px}
+h1,h2{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.4px}
+h2{font-size:22px}
+p{margin:0;max-width:70ch}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
+header{display:grid;gap:10px}
+.lede{color:var(--muted);font-size:16px}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:600 14px var(--f-body);padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--fg);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--paper)}
+.tabs button:focus-visible,.ctl input:focus-visible,.ctl button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.stagebox{background:var(--stage);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.canvaswrap{position:relative}
+#stage{width:100%;aspect-ratio:4/3;display:block;cursor:grab;touch-action:none}
+#stage:active{cursor:grabbing}
+.hint{position:absolute;left:12px;bottom:10px;pointer-events:none;font:500 11px var(--f-mono);color:var(--muted);letter-spacing:.04em}
+#loading{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;font:500 13px var(--f-mono);color:var(--muted)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px 16px;border-top:1px solid var(--line);background:var(--paper)}
+.ctl label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.ctl input[type=range]{width:150px;accent-color:var(--primary)}
+.ctl .seg{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.ctl .seg button{font:500 13px var(--f-body);padding:5px 12px;border:0;background:var(--paper);color:var(--fg);cursor:pointer}
+.ctl .seg button[aria-pressed="true"]{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.ctl .views button{font:500 13px var(--f-body);padding:5px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--fg);cursor:pointer}
+
+aside{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:14px;min-width:0}
+.dims{font:500 15px var(--f-mono);color:var(--primary)}
+aside h3{margin:0;font:600 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px}
+.parts li{display:grid;grid-template-columns:14px 1fr;gap:9px;align-items:start}
+.sw{width:12px;height:12px;border-radius:3px;margin-top:4px;border:1px solid var(--line)}
+.parts small{display:block;color:var(--muted);font-size:12.5px}
+.note{border:1.5px solid var(--amber);background:var(--amber-soft);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.note strong{color:var(--amber)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px}
+.facts dt{color:var(--muted)} .facts dd{margin:0;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+@media (max-width:900px){.main{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">NotfallbuttonLoRa · hardware/enclosure · Entwurf 2</span>
+    <h1>Gehäuse SOS-01 und Gateways in 3D</h1>
+    <p class="lede">Die OpenSCAD-Modelle aus dem Repository, Teil für Teil. Ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen, Schieberegler zum Auseinanderziehen.</p>
+  </header>
+
+  <div class="tabs" role="group" aria-label="Modell wählen">
+    <button id="m-a2" data-m="a2" aria-pressed="true">SOS-01 · A2 Taster seitlich</button>
+    <button id="m-a" data-m="a" aria-pressed="false">SOS-01 · A Taster vorn</button>
+    <button id="m-g1" data-m="g1" aria-pressed="false">Gateway G1 · Wand</button>
+    <button id="m-g2" data-m="g2" aria-pressed="false">Gateway G2 · Fuß</button>
+  </div>
+
+  <div class="main">
+    <div class="stagebox">
+      <div class="canvaswrap">
+        <canvas id="stage" aria-label="3D-Ansicht des gewählten Gehäuses"></canvas>
+        <div id="loading">Lade Modell …</div>
+        <span class="hint">Maße in mm · grün, gelb, schwarz: Attrappen von Board, Akku, Antenne</span>
+      </div>
+      <div class="ctl">
+        <label for="explode">Auseinander <input id="explode" type="range" min="0" max="100" value="35"></label>
+        <label><input id="inner" type="checkbox" checked> Innenleben</label>
+        <label><input id="lid" type="checkbox" checked> Deckel</label>
+        <div class="seg" id="backSeg" role="group" aria-label="Rückseite">
+          <button id="b-clip" data-b="clip" aria-pressed="true">Clip</button>
+          <button id="b-oese" data-b="oese" aria-pressed="false">Öse</button>
+          <button id="b-none" data-b="none" aria-pressed="false">ohne</button>
+        </div>
+        <div class="views" role="group" aria-label="Ansicht">
+          <button id="v-iso" data-v="iso">Schräg</button>
+          <button id="v-front" data-v="front">Vorn</button>
+          <button id="v-back" data-v="back">Hinten</button>
+          <button id="v-side" data-v="side">Stirnseite</button>
+        </div>
+      </div>
+    </div>
+    <aside id="info"></aside>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const C = {shellFront:'#dfece9', shellBack:'#f3f7f6', cap:'#c62828', back:'#7fbdb5', foot:'#7fbdb5', board:'#2f7d6d', akku:'#d9b44a', ant:'#262626'};
+
+const MODELS = {
+  a2: { name:'A2 · Clip-Box, Taster seitlich', dims:'68 × 36,5 × 25 mm', extra:'mit Rippen 71 mm lang',
+        L:68, B:36.5, H:25, prefix:'A2', back:true,
+        parts:[['vorne','Deckel mit Displayfenster',C.shellFront,'Druck: Display nach unten, ohne Stützen'],
+               ['hinten','Boden mit Akkufach, Tasterbrücke, Motortasche',C.shellBack,'Druck: Rückseite nach unten'],
+               ['kappe','Tasterkappe Ø 16',C.cap,'Druck: Kappenoberseite nach unten']],
+        facts:[['Schrauben','3 × M2 × 20 + Einsätze'],['Taster','Stirnseite, 2 mm hinter den Rippen; Kappe in 3 Längen'],['Antenne','innen im Kanal an der Oberseite']],
+        explode:{vorne:[0,0,30], kappe:[22,0,0], board:[0,0,12], akku:[0,0,4], antenne:[0,0,14], rueck:[0,0,-18]} },
+  a:  { name:'A · Clip-Box, Taster vorn', dims:'81 × 36,5 × 25 mm', extra:'',
+        L:81, B:36.5, H:25, prefix:'A', back:true,
+        parts:[['vorne','Deckel mit Displayfenster und Tastermulde',C.shellFront,'Druck: Display nach unten, ohne Stützen'],
+               ['hinten','Boden mit Akkufach, Tastersockel, Motortasche',C.shellBack,'Druck: Rückseite nach unten'],
+               ['kappe','Tasterkappe Ø 16 in Mulde Ø 22',C.cap,'Druck: Kappenoberseite nach unten']],
+        facts:[['Schrauben','3 × M2 × 20 + Einsätze'],['Taster','vorn, 1 mm unter der Oberfläche; Kappe in 3 Längen'],['Antenne','innen im Kanal an der Oberseite']],
+        explode:{vorne:[0,0,30], kappe:[0,0,48], board:[0,0,12], akku:[0,0,4], antenne:[0,0,14], rueck:[0,0,-18]} },
+  g1: { name:'G1 · Wandbox', dims:'66 × 40 × 25 mm', extra:'mit Laschen 90 mm breit, SMA-Antenne oben rechts',
+        L:66, B:40, H:25, prefix:'GW', back:false,
+        parts:[['vorne','Deckel mit Display und Lüftung',C.shellFront,'Druck: Display nach unten'],
+               ['hinten','Boden mit Laschen und Puffer-Akkufach',C.shellBack,'Druck: Rückseite nach unten'],
+               ['antenne','SMA-Stabantenne (Länge nicht gemessen)',C.ant,'SMA-Buchse oben rechts, innen Sechskant-Tasche gegen Mitdrehen']],
+        facts:[['Schrauben','3 × M2 × 20 + Einsätze'],['Wand','2 Schrauben durch die Langlöcher'],['Puffer-Akku','ja (Schalter puffer_akku)']],
+        explode:{vorne:[0,0,30], board:[0,0,12], akku:[0,0,4], antenne:[0,18,0]} },
+  g2: { name:'G2 · Regalständer', dims:'66 × 40 × 25 mm auf Fuß 90 × 59 mm', extra:'gleiches Gehäuse wie G1',
+        L:66, B:40, H:25, prefix:'GW', back:false, foot:true,
+        parts:[['vorne','Deckel mit Display und Lüftung',C.shellFront,'Druck: Display nach unten'],
+               ['hinten','Boden mit Laschen und Puffer-Akkufach',C.shellBack,'Druck: Rückseite nach unten'],
+               ['fuss','Fuß mit Rückwand und Stützen',C.foot,'Druck: Bodenplatte nach unten, ohne Stützen'],
+               ['antenne','SMA-Stabantenne (Länge nicht gemessen)',C.ant,'SMA-Buchse oben rechts, innen Sechskant-Tasche gegen Mitdrehen']],
+        facts:[['Schrauben','3 × M2 × 20 + Einsätze'],['Fuß','2 × M3 × 10 + Muttern durch die Laschen'],['Umzug an die Wand','Fuß abschrauben, fertig']],
+        explode:{vorne:[0,0,30], board:[0,0,12], akku:[0,0,4], antenne:[0,22,0], fuss:[0,0,-28]} }
+};
+
+let model = 'a2', backKind = 'clip';
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({canvas:stage, antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 4/3, 1, 2000);
+const controls = new THREE.OrbitControls(camera, stage);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899a0, 0.75));
+const key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(80, 120, 160); scene.add(key);
+const rim = new THREE.DirectionalLight(0xffffff, 0.35); rim.position.set(-120, -40, -100); scene.add(rim);
+
+const loader = new THREE.STLLoader();
+const cache = {};
+let pack = null;
+async function geo(file){
+  if (!pack) pack = fetch('models.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  if (!cache[file]) cache[file] = pack.then(all => {
+    const bin = atob(all[file]); const buf = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+    const g = loader.parse(buf.buffer); g.computeVertexNormals(); return g;
+  });
+  return cache[file];
+}
+const group = new THREE.Group(); scene.add(group);
+let meshes = {};
+
+function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+function applyBg(){ scene.background = new THREE.Color(cssVar('--stage') || '#e7efed'); }
+
+async function build(){
+  const m = MODELS[model];
+  document.getElementById('loading').hidden = false;
+  group.clear(); meshes = {};
+  const list = m.parts.map(p => [p[0], p[2]]);
+  if (m.back && backKind !== 'none') list.push(['rueck', C.back, backKind]);
+  [['board',C.board],['akku',C.akku]].forEach(x => list.push(x));
+  if (m.prefix !== 'GW') list.push(['antenne', C.ant]);
+  try {
+    for (const [id, col, kind] of list) {
+      const file = m.prefix + '_' + (id === 'rueck' ? kind : id) + '.stl';
+      const g = await geo(file);
+      const mat = new THREE.MeshStandardMaterial({color:col, roughness:id==='board'||id==='antenne'?0.6:0.78, metalness:0.02});
+      const mesh = new THREE.Mesh(g, mat);
+      mesh.userData.id = id;
+      group.add(mesh); meshes[id] = mesh;
+    }
+  } catch(e) {
+    document.getElementById('loading').textContent = 'Modelldateien nicht gefunden. Lokal bitte über einen Webserver öffnen.';
+    return;
+  }
+  document.getElementById('loading').hidden = true;
+  update(); setView('iso'); renderInfo();
+}
+
+function update(){
+  const m = MODELS[model], e = document.getElementById('explode').value / 100;
+  const inner = document.getElementById('inner').checked, lid = document.getElementById('lid').checked;
+  for (const id in meshes) {
+    const off = m.explode[id] || [0,0,0];
+    meshes[id].position.set(off[0]*e, off[1]*e, off[2]*e);
+    let vis = true;
+    if (['board','akku'].includes(id) || (id==='antenne' && m.prefix!=='GW')) vis = inner;
+    if (id === 'vorne' || id === 'kappe') vis = lid;
+    meshes[id].visible = vis;
+  }
+}
+
+function setView(v){
+  const m = MODELS[model];
+  const c = new THREE.Vector3(m.L/2, m.B/2 + (m.foot ? -4 : 0), m.H/2);
+  const d = Math.max(m.L, m.B) * (m.foot ? 2.9 : 2.6);
+  const dirs = {iso:[0.75,0.55,1], front:[0,0,1], back:[0,0.0001,-1], side:[1,0.15,0.0001]};
+  const dir = new THREE.Vector3(...dirs[v]).normalize();
+  controls.target.copy(c);
+  camera.position.copy(c.clone().add(dir.multiplyScalar(d)));
+  camera.up.set(0,1,0);
+  controls.update();
+}
+
+function renderInfo(){
+  const m = MODELS[model];
+  const parts = m.parts.map(p => `<li><span class="sw" style="background:${p[2]}"></span><span>${p[1]}<small>${p[3]}</small></span></li>`);
+  if (m.back) parts.push(`<li><span class="sw" style="background:${C.back}"></span><span>Rückseite: Gürtelclip oder Platte mit Öse<small>wird mit den Gehäuseschrauben gehalten · Clip: Stütze nur unter der Zunge</small></span></li>`);
+  document.getElementById('info').innerHTML = `
+    <div><h2>${m.name}</h2></div>
+    <div><div class="dims">${m.dims}</div>${m.extra ? `<p style="color:var(--muted);font-size:13.5px">${m.extra}</p>` : ''}</div>
+    <div><h3>Druckteile · PETG</h3><ul class="parts">${parts.join('')}</ul></div>
+    <div><h3>Montage</h3><dl class="facts">${m.facts.map(f => `<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl></div>
+    <div class="note"><strong>Stand:</strong> Alle Board-Maße gemessen oder aus Fotos abgeleitet. Der Vibrationsmotor fehlt noch und ist als Platzhalter eingeplant. Vor dem ersten Komplettdruck eine Passprobe drucken.</div>`;
+}
+
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+(function loop(){ controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); })();
+
+function pick(m){
+  if (!MODELS[m]) m = 'a2';
+  model = m;
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  document.getElementById('backSeg').hidden = !MODELS[m].back;
+  build();
+}
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.m; }));
+window.addEventListener('hashchange', () => pick(location.hash.slice(1)));
+document.querySelectorAll('#backSeg button').forEach(b => b.addEventListener('click', () => {
+  backKind = b.dataset.b;
+  document.querySelectorAll('#backSeg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  build();
+}));
+document.querySelectorAll('.views button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+['explode','inner','lid'].forEach(id => document.getElementById(id).addEventListener('input', update));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyBg);
+new MutationObserver(applyBg).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+applyBg();
+pick(location.hash.slice(1) || 'a2');
+</script>

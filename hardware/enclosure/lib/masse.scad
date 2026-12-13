@@ -75,5 +75,6 @@ dom_d = 6;             // Schraubendom
 kappe_d = 16;          // Tasterkappe
 kappe_loch = 16.4;
 fuehrung_d = 3.4;      // Bohrung der Kappe auf dem Stößel (Stößel 3,2)
+kappe_leerweg = 0.2;   // Spalt Führungsbohrung–Stößelspitze in Ruhe (Konstruktion, per Kappenlänge anpassbar)
 
 $fn = 48;

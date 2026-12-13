@@ -1,6 +1,6 @@
 # Gehäuse (3D-Druck)
 
-> **Status: Entwurf 2, noch nicht gedruckt.** Alle Board-Maße sind gemessen oder aus Fotos mit dem Board als Maßstab abgeleitet. Der Vibrationsmotor fehlt noch (Platzhalter). Vor dem ersten Komplettdruck eine Passprobe drucken.
+> **Status: Entwurf 2 (Taster überarbeitet), noch nicht gedruckt.** Alle Board-Maße sind gemessen oder aus Fotos mit dem Board als Maßstab abgeleitet. Der Vibrationsmotor fehlt noch (Platzhalter). Vor dem ersten Komplettdruck eine Passprobe drucken.
 
 Parametrische OpenSCAD-Modelle für alle Geräte. Alle Maße stehen zentral in [`lib/masse.scad`](lib/masse.scad). Nach einer Messung nur dort ändern und neu exportieren.
 
@@ -53,7 +53,15 @@ Weicht etwas ab, den Wert in `lib/masse.scad` ändern (meist `spiel`, `kappe_loc
 - **SOS-01 Rückseite**: Gürtelclip (`clip`) oder Platte mit Öse (`oese`). Beide werden von den drei Gehäuseschrauben gehalten und sind tauschbar.
 - **Gateway G2**: der Fuß (`fuss`) wird mit den beiden Laschen verschraubt. Ohne Fuß ist es G1.
 
-Der Platinentaster (6,5 × 6,5 mm) sitzt in einer Tasche, die Beinchen gehen durch Schlitze nach hinten. Die gedruckte Kappe (Ø 16 mm) drückt mit einer Führung (Ø 3,4 mm) auf den Stößel. Sie ist durch einen Flansch unverlierbar.
+### Taster
+
+Der Platinentaster (6,5 × 6,5 mm) sitzt in einer Tasche. Die gedruckte Kappe (Ø 16 mm) drückt mit einer Führung (Ø 3,4 mm) direkt auf den Stößel. Eine Feder gibt es nicht, der Taster stellt die Kappe selbst zurück. Der Hub ist klein: 0,2 mm Leerweg (`kappe_leerweg`) plus der Schaltweg des Tasters (typisch ca. 0,25 mm, nicht gemessen).
+
+- **A**: Taster auf einem Sockel im Boden, Beinchen durch Schlitze. Die Kappe hängt mit einem runden Flansch Ø 19 unter dem Muldenboden, ihre Oberseite liegt 1 mm über dem Muldenboden und 1 mm unter der Gehäuseoberfläche.
+- **A2**: Taster in einer Brücke quer über dem Motor (Achse 12 mm über der Unterseite). Hinter dem Taster 3 mm Material, acht Löcher für die Beinchen (beide Drehlagen), Tasche unten mit 0,8 mm Boden, oben hält eine Rippe im Deckel. Die Kappe hängt mit Laschen 20 × 16,5 mm innen an der Stirnwand, das Loch hat Ø 16,4.
+- **Kappe in drei Längen**: Die Maßkette aus Boden, Sockel bzw. Brücke, Falz, Deckel und Kappe kann beim Druck um 0,2–0,3 mm abweichen. Deshalb gibt es je Variante `kappe_kurz` (Leerweg 0,4 mm), `kappe` (0,2 mm) und `kappe_lang` (0 mm). Im zugeschraubten Gehäuse prüfen: Die Kappe darf ohne Berührung nicht auslösen und muss beim Drücken deutlich klicken.
+
+Mechanik mit Animation, Schaltplan und Breadboard-Aufbau: [`ansichten/taster.html`](ansichten/taster.html) (siehe [Ansichten im Browser](#ansichten-im-browser)).
 
 ## Druck
 
@@ -61,7 +69,7 @@ Der Platinentaster (6,5 × 6,5 mm) sitzt in einer Tasche, die Beinchen gehen dur
 |---|---|---|---|
 | `vorne` | PETG | Display nach unten (STL ist schon gedreht) | keine |
 | `hinten` | PETG | Rückseite nach unten | keine (Tasterbrücke A2 wird überbrückt) |
-| `kappe` | PETG | Kappenoberseite nach unten | keine |
+| `kappe`, `kappe_kurz`, `kappe_lang` | PETG | Kappenoberseite nach unten | keine |
 | `clip` | PETG | Platte nach unten | nur unter der Clipzunge |
 | `oese` | PETG | Platte nach unten | keine |
 | `fuss` | PETG | Bodenplatte nach unten (STL ist schon gedreht) | keine |
@@ -102,6 +110,15 @@ cd hardware/enclosure
 sh export.sh            # alle Teile in Drucklage nach stl/
 ```
 
+```sh
+sh render.sh                  # Explosionsbilder nach renders/
+sh ansichten/viewer_daten.sh  # Modelldaten für den 3D-Viewer (ansichten/models.json)
+```
+
 Einzelteil: `openscad -D 'variante="A2"' -D 'teil="vorne"' -o a2_vorne.stl sos-01/sos01.scad`
+
+## Ansichten im Browser
+
+Unter [`ansichten/`](ansichten/README.md) liegen drei HTML-Seiten: der 3D-Viewer aller Teile, die Tastermechanik mit Schaltplan und die ersten Konzept-Mockups.
 
 Erstellt und gerendert mit [OpenSCAD](https://openscad.org) 2026.10.11 und dem Manifold-Backend (`--backend=manifold`).
