@@ -49,7 +49,7 @@ Weicht etwas ab, den Wert in `lib/masse.scad` ändern (meist `spiel`, `kappe_loc
 - Zwei Halbschalen mit Falz, Trennebene auf Höhe der Platinenunterseite.
 - **Boden (`hinten`)**: Akkufach, Auflage für die Platine, Tastersockel bzw. Tasterbrücke, Motortasche (Platzhalter), bei den Gateways Laschen mit Langlöchern.
 - **Deckel (`vorne`)**: Displayfenster mit Fase, Niederhalter für die Platine, Nadelloch für RST, Gewindeeinsätze.
-- **USB** an der linken Stirnseite, **Antenne** bei SOS-01 innen im Kanal an der Oberseite, bei den Gateways durch eine Tülle oben senkrecht nach außen.
+- **USB** an der linken Stirnseite. **Antenne** bei SOS-01 innen im Kanal an der Oberseite. Bei den Gateways standardmäßig eine **SMA-Einbaubuchse** oben rechts (`antenne_typ = "sma"`): Wand dort 4 mm, innen eine Sechskant-Tasche für den festen Sechskant am Buchsenkörper, damit sich die Buchse mit rundem Gewinde nicht mitdreht. Alternativ `antenne_typ = "stab"`: mitgelieferte biegsame Antenne durch eine Tülle.
 - **SOS-01 Rückseite**: Gürtelclip (`clip`) oder Platte mit Öse (`oese`). Beide werden von den drei Gehäuseschrauben gehalten und sind tauschbar.
 - **Gateway G2**: der Fuß (`fuss`) wird mit den beiden Laschen verschraubt. Ohne Fuß ist es G1.
 
@@ -75,6 +75,7 @@ Empfehlung: 0,2 mm Schichthöhe, 3 Wandlinien, 20 % Füllung. Kein Filament mit 
 | Gewindeeinsatz M2, Bohrung 3,2 mm, ≤ 5 mm lang | 3 je Gehäuse | im Deckel |
 | Zylinderschraube M2 × 20 | 3 je Gehäuse | SOS-01 mit Clip/Öse, Gateway mit Puffer-Akku |
 | Schraube M3 × 10 + Mutter | 2 | nur G2, Laschen an den Fuß |
+| SMA-Einbaukabel U.FL → SMA mit Mutter | 1 je Gateway | Buchse von innen einsetzen, Mutter außen, dann Antenne aufschrauben |
 
 ## Herkunft der Maße
 
@@ -88,6 +89,7 @@ Empfehlung: 0,2 mm Schichthöhe, 3 Wandlinien, 20 % Füllung. Kein Filament mit 
 | `oled_mitte_x`, `oled_mitte_y` | 34,5 / 14,8 mm, Fenster 27 × 14 | aus Foto, Board als Maßstab |
 | `usb_mitte_y` | 13 mm | aus Foto |
 | Akkustecker | unten an der USB-Seite, x 1–7, y 8,5–17, Einstecken von der Platinenmitte | aus Foto |
+| SMA-Buchse | Gewinde Ø 6 (rund) × 11, Schlüsselweite 8, Antenne braucht 3 mm Gewinde | gemessen |
 | `pcb_d` | 1,6 mm | Annahme (Standard) |
 | `motor_*` | 15 × 8 × 5 mm | **Platzhalter**, Motor noch nicht vorhanden |
 

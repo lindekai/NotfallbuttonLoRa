@@ -24,6 +24,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - `hardware/enclosure/`: parametrische OpenSCAD-Gehäuse für SOS-01 (Varianten A und A2, Clip oder Öse) und die Gateways (G1 Wand, G2 mit Fuß), zentrale Maßdatei, Export-Skript, druckfertige STL und Renderbilder; Entwurf 1, noch nicht gedruckt.
 - Gehäuse Entwurf 2: Antennendurchmesser, Akkustecker unter der Platine, USB-Höhe und RST gemessen, Displaylage aus Foto; Akkufach mit Kabelraum an der USB-Wand. Hardware-Inventur um Board-Aufdruck (`WiFi_LoRa_32_V2`, `868-915`) und Lage der Anschlüsse ergänzt.
 - `hardware/enclosure/passprobe/`: Passprobe aus Board-Rahmen (Display, USB, RST, Sitz) und Toleranz-Plättchen (Kappe, Taster, Antenne, Einsatz, Schraube) zum schnellen Prüfen vor dem Gehäusedruck.
+- Gateway-Gehäuse mit SMA-Einbaubuchse als Standard (4-mm-Wand, Sechskant-Tasche gegen Mitdrehen), Tülle für die biegsame Antenne bleibt als Option; SMA-Maße in der Inventur.
 
 ### Geändert
 - `README.md` neu gestaltet: Banner, Status-Badges, eingebundene Grafiken, Geräte, Gehäuse, Phasenübersicht, Autor.

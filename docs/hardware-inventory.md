@@ -77,6 +77,7 @@ Gemessen an einem Board mit Messschieber (2026-12-13); Board noch keiner Kennung
 | Micro-USB | Oberkante **2,5 mm** über Platine, Mitte ca. 13 mm von der RST-Kante, nahezu bündig | Höhe gemessen, Lage laut Foto |
 | RST-Taster | Mitte **4 / 4 mm** von USB- und RST-Kante | gemessen |
 | Display | dunkle Fläche ca. 27 × 14 mm, Mitte ca. 34,5 / 14,8 mm; Flachbandkabel auf der RST-Seite | laut Foto, Board als Maßstab |
+| SMA-Antenne (Zubehör) | kurze Stabantenne an U.FL-auf-SMA-Einbaukabel; Buchse Gewinde **Ø 6 × 11 mm**, rund, Mutter **SW 8**; Antenne braucht 3 mm Gewinde | gemessen; Aufdruck „Ø3.5“ ist der Schrumpfschlauch, Frequenzband und Gewinn OFFEN (Vergleich in Phase 1) |
 
 ## Ergebnis Phase 0
 

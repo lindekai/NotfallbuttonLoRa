@@ -38,6 +38,14 @@ usb_mitte_y = 13;          // aus Foto
 // x 1–7, y 8,5–17, 3,5 hoch. Akkukabel laufen an der USB-Wand hoch zum Stecker.
 akku_kabel_raum = 3;       // Abstand Akkufach – USB-Wand für die Kabel
 
+// SMA-Einbaubuchse (Gateway), gemessen
+sma_gewinde_d = 6;         // rundes Gewinde, nicht abgeflacht
+sma_gewinde_l = 11;        // trägt Wand, Mutter und Antenne (Antenne braucht 3)
+sma_sw = 8;                // Schlüsselweite Mutter und Sechskant am Körper
+sma_loch = 6.6;            // Bohrung in der Wand
+sma_wand = 4;              // geklemmte Wandstärke an der Buchse
+sma_tasche_t = 2.5;        // Sechskant-Tasche innen gegen Mitdrehen
+
 // ---- ANNAHMEN – ZU PRÜFEN -------------------------------------------
 pcb_d = 1.6;               // Platinendicke (Standard)
 usb_oeffnung_b = 12;       // Platz für den Stecker-Überwurf
