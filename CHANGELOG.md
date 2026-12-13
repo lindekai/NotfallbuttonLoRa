@@ -22,6 +22,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - `docs/arbeitsplan.md`: freigegebener Arbeitsplan (Schritte 1–7, 2a, 2b) mit Stand je Schritt.
 - Hardware-Inventur: gemessene Maße von Board, Akku, Antenne und SOS-Taster als Grundlage für die Gehäuse.
 - `hardware/enclosure/`: parametrische OpenSCAD-Gehäuse für SOS-01 (Varianten A und A2, Clip oder Öse) und die Gateways (G1 Wand, G2 mit Fuß), zentrale Maßdatei, Export-Skript, druckfertige STL und Renderbilder; Entwurf 1, noch nicht gedruckt.
+- Gehäuse Entwurf 2: Antennendurchmesser, Akkustecker unter der Platine, USB-Höhe und RST gemessen, Displaylage aus Foto; Akkufach mit Kabelraum an der USB-Wand. Hardware-Inventur um Board-Aufdruck (`WiFi_LoRa_32_V2`, `868-915`) und Lage der Anschlüsse ergänzt.
 
 ### Geändert
 - `README.md` neu gestaltet: Banner, Status-Badges, eingebundene Grafiken, Geräte, Gehäuse, Phasenübersicht, Autor.

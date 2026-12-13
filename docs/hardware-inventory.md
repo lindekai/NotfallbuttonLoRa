@@ -71,7 +71,12 @@ Gemessen an einem Board mit Messschieber (2026-12-13); Board noch keiner Kennung
 |---|---|---|
 | Heltec-Board inkl. OLED | **52 × 26 × 11 mm** (L × B × H) | Länge über USB-Buchse, Höhe ab Tisch bis höchste Stelle |
 | Lage der Anschlüsse | Micro-USB, PRG und RST an einer Schmalseite; U.FL-Buchse an der gegenüberliegenden | laut Foto |
-| Antenne | biegsamer Stab **46 mm** an Koaxkabel **34 mm**, U.FL | laut Foto, mitgeliefert; Frequenzband: OFFEN |
+| Antenne | biegsamer Stab **46 mm**, Ø **3,6 mm**, an Koaxkabel **34 mm**, U.FL | gemessen; Frequenzband: OFFEN |
+| Aufdruck Unterseite | `WiFi_LoRa_32_V2`, `868-915` | laut Foto; Revision V2 und Frequenzangabe belegt, EU-868-Parameter weiterhin zu prüfen |
+| Akkustecker | unten an der USB-Seite, ragt **3,5 mm** unter die Platine; Einstecken von der Platinenmitte her | Höhe gemessen, Lage laut Foto (x 1–7, y 8,5–17 mm) |
+| Micro-USB | Oberkante **2,5 mm** über Platine, Mitte ca. 13 mm von der RST-Kante, nahezu bündig | Höhe gemessen, Lage laut Foto |
+| RST-Taster | Mitte **4 / 4 mm** von USB- und RST-Kante | gemessen |
+| Display | dunkle Fläche ca. 27 × 14 mm, Mitte ca. 34,5 / 14,8 mm; Flachbandkabel auf der RST-Seite | laut Foto, Board als Maßstab |
 
 ## Ergebnis Phase 0
 

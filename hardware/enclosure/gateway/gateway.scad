@@ -43,7 +43,7 @@ module innenteile() {
     dome(schrauben, zs, z_innen);
     board_auflage(bx, by, zs, wand, wand + tasche_l, [12, 30, 48], y_stuetze);
     board_niederhalter(bx, by, z_pcb + pcb_d, z_innen, [12, 46]);
-    if (puffer_akku) translate([wand + akku_fl, wand + 4, wand - 0.01]) cube([1.2, akku_fb - 8, 3]);
+    if (puffer_akku) translate([wand + akku_kabel_raum + akku_fl, wand + 4, wand - 0.01]) cube([1.2, akku_fb - 8, 3]);
 }
 
 module aussenteile() {
@@ -107,7 +107,7 @@ module fuss() difference() {
 
 module attrappen() {
     attrappe_board(bx, by, z_b0);
-    if (puffer_akku) attrappe_akku(wand + spiel, wand + spiel);
+    if (puffer_akku) attrappe_akku(wand + akku_kabel_raum + spiel, wand + spiel);
 }
 
 // Einbaulage (für den 3D-Viewer)
@@ -115,7 +115,7 @@ if (teil == "e_vorne") vorne();
 else if (teil == "e_hinten") hinten();
 else if (teil == "e_fuss") fuss();
 else if (teil == "e_board") attrappe_board(bx, by, z_b0);
-else if (teil == "e_akku") attrappe_akku(wand + spiel, wand + spiel);
+else if (teil == "e_akku") attrappe_akku(wand + akku_kabel_raum + spiel, wand + spiel);
 else if (teil == "e_antenne") translate([ant_x, B + 7, zs]) rotate([-90, 0, 0]) cylinder(d = antenne_d, h = antenne_stab_l);
 // Drucklage
 else if (teil == "vorne") translate([0, 0, H]) rotate([180, 0, 0]) vorne();
@@ -130,7 +130,7 @@ else if (teil == "zusammenbau_g1" || teil == "zusammenbau_g2") {
     color("#cfe3df") translate([0, 0, 30]) vorne();
     if (attrappen) translate([0, 0, 12]) {
         attrappe_board(bx, by, z_b0);
-        if (puffer_akku) attrappe_akku(wand + spiel, wand + spiel);
+        if (puffer_akku) attrappe_akku(wand + akku_kabel_raum + spiel, wand + spiel);
     }
     color("#e9f1ef") hinten();
     color("#9fc9c4") translate([0, 0, -25]) fuss();

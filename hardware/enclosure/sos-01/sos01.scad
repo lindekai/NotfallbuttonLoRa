@@ -21,7 +21,7 @@ rueckseite = "clip";       // "clip" | "oese" | "keine" (für Zusammenbau/Explos
 attrappen = true;          // Board, Akku, Antenne zur Kontrolle einblenden
 
 // ---- Ableitungen -----------------------------------------------------
-kanal   = antenne_d + spiel;            // Antennenkanal neben dem Board
+kanal   = 5.5;                          // Antennenkanal neben dem Board, Platz für Koaxbogen und Schraubendom
 tasche_l = board_l + 2 * spiel;         // 53
 tasche_b = board_b + 2 * spiel;         // 27
 zone    = variante == "A" ? 24 : 11;    // Tasterbereich hinter dem Board
@@ -34,7 +34,7 @@ H = z_b0 + board_h + wand;                    // 25
 z_innen = H - wand;
 
 bx = wand + spiel; by = wand + spiel;   // Board-Ursprung
-akku_x = wand; akku_y = wand;           // Akkufach (inkl. Spiel)
+akku_x = wand + akku_kabel_raum; akku_y = wand;   // Akkufach (inkl. Spiel)
 akku_fl = akku_l + 2 * spiel; akku_fb = akku_b + 2 * spiel;
 y_stuetze = akku_y + akku_fb + 0.2;     // Stützen oberhalb des Akkus
 

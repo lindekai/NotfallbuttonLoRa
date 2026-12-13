@@ -1,6 +1,6 @@
 # Gehäuse (3D-Druck)
 
-> **Status: Entwurf 1, noch nicht gedruckt.** Alle Bauteilmaße sind gemessen. Einige Lagen auf dem Board sind noch **Annahmen** (siehe unten). Vor dem ersten Druck messen oder eine Passprobe drucken.
+> **Status: Entwurf 2, noch nicht gedruckt.** Alle Board-Maße sind gemessen oder aus Fotos mit dem Board als Maßstab abgeleitet. Der Vibrationsmotor fehlt noch (Platzhalter). Vor dem ersten Komplettdruck eine Passprobe drucken.
 
 Parametrische OpenSCAD-Modelle für alle Geräte. Alle Maße stehen zentral in [`lib/masse.scad`](lib/masse.scad). Nach einer Messung nur dort ändern und neu exportieren.
 
@@ -47,18 +47,22 @@ Empfehlung: 0,2 mm Schichthöhe, 3 Wandlinien, 20 % Füllung. Kein Filament mit 
 | Zylinderschraube M2 × 20 | 3 je Gehäuse | SOS-01 mit Clip/Öse, Gateway mit Puffer-Akku |
 | Schraube M3 × 10 + Mutter | 2 | nur G2, Laschen an den Fuß |
 
-## Annahmen – vor dem Druck messen
+## Herkunft der Maße
 
-Diese Werte in `lib/masse.scad` sind noch nicht gemessen:
-
-| Parameter | Annahme | Wirkt auf |
+| Parameter | Wert | Quelle |
 |---|---|---|
-| `antenne_d` | 5 mm | Breite des Antennenkanals (SOS-01), Tülle (Gateway) |
-| `pcb_unten` | 2,5 mm | Trennebene, Platinenauflage, USB-Höhe |
-| `oled_mitte_x`, `oled_mitte_y` | 34 / 14 mm | Lage des Displayfensters |
-| `usb_mitte_y`, `usb_mitte_ueber_pcb` | 13 / 1,5 mm | USB-Öffnung |
-| `rst_x`, `rst_y` | 4 / 4 mm | Nadelloch für RST |
-| `motor_*` | 15 × 8 × 5 mm | Motortasche (Motor noch nicht vorhanden) |
+| Board, Akku, Taster, Antennenlänge | siehe `lib/masse.scad` | gemessen |
+| `antenne_d` | 3,6 mm | gemessen |
+| `pcb_unten` | 3,5 mm (Akkustecker, höchstes Bauteil unten) | gemessen |
+| `usb_mitte_ueber_pcb` | 1,25 mm (Buchse 2,5 hoch) | gemessen |
+| `rst_x`, `rst_y` | 4 / 4 mm | gemessen |
+| `oled_mitte_x`, `oled_mitte_y` | 34,5 / 14,8 mm, Fenster 27 × 14 | aus Foto, Board als Maßstab |
+| `usb_mitte_y` | 13 mm | aus Foto |
+| Akkustecker | unten an der USB-Seite, x 1–7, y 8,5–17, Einstecken von der Platinenmitte | aus Foto |
+| `pcb_d` | 1,6 mm | Annahme (Standard) |
+| `motor_*` | 15 × 8 × 5 mm | **Platzhalter**, Motor noch nicht vorhanden |
+
+Koordinaten auf dem Board: x ab der USB-Kante, y ab der Längskante mit dem RST-Taster.
 
 ## Export
 

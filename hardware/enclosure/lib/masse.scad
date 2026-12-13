@@ -21,22 +21,27 @@ stoessel_d = 3.2;      // Stößel rund
 antenne_stab_l = 46;   // schwarzer Stab
 antenne_kabel_l = 34;  // graues Koaxkabel bis U.FL
 
-// ---- ANNAHMEN – ZU MESSEN -------------------------------------------
+// ---- GEMESSEN / AUS FOTO (2026-12-13) -------------------------------
 // Koordinaten auf dem Board: x ab USB-Kante, y ab der Längskante mit
 // dem RST-Taster (unten, wenn USB links und Antennenbuchse rechts oben).
-antenne_d = 5;             // Durchmesser des Antennenstabs
-pcb_d = 1.6;               // Platinendicke
-pcb_unten = 2.5;           // Bauteile unter der Platine (Abstand Tisch–Platinenunterseite)
-oled_mitte_x = 34;         // Mitte der sichtbaren Displayfläche
-oled_mitte_y = 14;
-oled_fenster_l = 25;       // Fenster etwas größer als die sichtbare Fläche
+antenne_d = 3.6;           // Antennenstab, gemessen
+pcb_unten = 3.5;           // Akkustecker unter der Platine, gemessen (höchstes Bauteil unten)
+usb_mitte_ueber_pcb = 1.25;// Buchse 2,5 hoch, gemessen
+rst_x = 4;                 // RST-Taster, gemessen
+rst_y = 4;
+oled_mitte_x = 34.5;       // dunkle Displayfläche ca. 27 × 14, aus Foto (Board als Maßstab)
+oled_mitte_y = 14.8;
+oled_fenster_l = 27;
 oled_fenster_b = 14;
-usb_mitte_y = 13;          // Mitte der Micro-USB-Buchse
-usb_mitte_ueber_pcb = 1.5; // Mitte der Buchse über der Platinenoberseite
+usb_mitte_y = 13;          // aus Foto
+// Akkustecker unten an der USB-Seite, Einstecken von der Platinenmitte her (aus Foto):
+// x 1–7, y 8,5–17, 3,5 hoch. Akkukabel laufen an der USB-Wand hoch zum Stecker.
+akku_kabel_raum = 3;       // Abstand Akkufach – USB-Wand für die Kabel
+
+// ---- ANNAHMEN – ZU PRÜFEN -------------------------------------------
+pcb_d = 1.6;               // Platinendicke (Standard)
 usb_oeffnung_b = 12;       // Platz für den Stecker-Überwurf
 usb_oeffnung_h = 7;
-rst_x = 4;                 // RST-Taster (Nadelloch im Deckel)
-rst_y = 4;
 
 // ---- PLATZHALTER (Bauteil noch nicht vorhanden) ----------------------
 motor_l = 15;
