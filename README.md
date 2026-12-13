@@ -71,7 +71,7 @@ Basis sind vier Heltec WiFi LoRa 32 mit Antennen. Revision, Funkchip und Frequen
 
 ## Gehäuse
 
-Alle Geräte erhalten kleine, selbst entworfene Gehäuse für den 3D-Druck – der Mini mit großem, ertastbarem Taster, die Gateways für eine feste Montage mit gut platzierter Antenne. Quelldateien und druckfertige Dateien liegen künftig unter `hardware/enclosure/`. Maße werden ausschließlich an der echten Hardware gemessen.
+Alle Geräte erhalten kleine, selbst entworfene Gehäuse für den 3D-Druck – der Mini mit großem, ertastbarem Taster, die Gateways für eine feste Montage mit gut platzierter Antenne. Quelldateien und druckfertige Dateien liegen unter [`hardware/enclosure/`](hardware/enclosure/README.md) (Entwurf 1, noch nicht gedruckt). Maße werden ausschließlich an der echten Hardware gemessen.
 
 ## Projektphasen
 
@@ -98,11 +98,13 @@ NotfallbuttonLoRa/
 │   ├── arbeitsplan.md         freigegebene Arbeitsschritte mit Stand
 │   ├── hardware-inventory.md  Erfassungsbogen Phase 0
 │   └── images/                Grafiken (SVG, hell/dunkel) und Fotos
-└── firmware/
-    └── hw-probe/              ESP32-Info-Sketch zur Board-Erfassung
+├── firmware/
+│   └── hw-probe/              ESP32-Info-Sketch zur Board-Erfassung
+└── hardware/
+    └── enclosure/             OpenSCAD-Gehäuse, STL, Renderbilder
 ```
 
-Weitere Ordner (`services/`, `hardware/enclosure/`, `tests/` …) entstehen mit den jeweiligen Phasen.
+Weitere Ordner (`services/`, `tests/` …) entstehen mit den jeweiligen Phasen.
 
 ## Sicherheit und Datenschutz
 

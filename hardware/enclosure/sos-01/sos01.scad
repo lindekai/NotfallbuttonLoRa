@@ -1,0 +1,225 @@
+// =====================================================================
+// SOS-01 – tragbarer Notfallbutton, Clip-Box
+//
+//   variante = "A"  : Taster vorn neben dem Display (Mulde)
+//   variante = "A2" : Taster an der Stirnseite zwischen zwei Rippen
+//
+// Teile: "vorne" (Deckel mit Display), "hinten" (Boden mit Akku),
+//        "kappe" (Tasterkappe), "clip" (Gürtelclip), "oese" (Platte mit Öse),
+//        "zusammenbau", "explosion"
+//
+// Beispiel Export:
+//   openscad -D 'variante="A2"' -D 'teil="vorne"' -o a2_vorne.stl sos01.scad
+// =====================================================================
+
+include <../lib/masse.scad>
+include <../lib/gehaeuse.scad>
+
+variante = "A2";
+teil = "explosion";
+rueckseite = "clip";       // "clip" | "oese" | "keine" (für Zusammenbau/Explosion)
+attrappen = true;          // Board, Akku, Antenne zur Kontrolle einblenden
+
+// ---- Ableitungen -----------------------------------------------------
+kanal   = antenne_d + spiel;            // Antennenkanal neben dem Board
+tasche_l = board_l + 2 * spiel;         // 53
+tasche_b = board_b + 2 * spiel;         // 27
+zone    = variante == "A" ? 24 : 11;    // Tasterbereich hinter dem Board
+L = 2 * wand + tasche_l + zone;         // A: 81, A2: 68
+B = 2 * wand + tasche_b + kanal;        // 36,5
+z_b0  = wand + akku_h + akku_luft + spiel;   // Unterkante Board-Bereich (12)
+z_pcb = z_b0 + pcb_unten;                     // Platinenunterseite = Trennebene
+zs = z_pcb;
+H = z_b0 + board_h + wand;                    // 25
+z_innen = H - wand;
+
+bx = wand + spiel; by = wand + spiel;   // Board-Ursprung
+akku_x = wand; akku_y = wand;           // Akkufach (inkl. Spiel)
+akku_fl = akku_l + 2 * spiel; akku_fb = akku_b + 2 * spiel;
+y_stuetze = akku_y + akku_fb + 0.2;     // Stützen oberhalb des Akkus
+
+schrauben = [[7, B - 3.1], [L - 5, 3.1], [L - 5, B - 3.1]];
+
+// Taster A: vorn im Tasterbereich
+ta_x = wand + tasche_l + zone / 2; ta_y = B / 2;
+// Taster A2: Stirnseite
+t2_y = B / 2; t2_z = wand + kappe_loch / 2 + 0.3;
+
+// Kettenmaße der Kappe (A, Achse z)
+kA_oben = H - wand + 0.5;               // Kappe 1,5 mm unter der Oberfläche
+kA_flansch = H - 4;                     // Unterkante Wand unter der Mulde
+kA_stiel_u = kA_flansch - 1.5 - 4;
+kA_spitze = kA_stiel_u + 1 - 0.2;       // Stößelspitze
+kA_sockel = kA_spitze - taster_h + 2;   // Oberkante Sockel (Tasche 2 mm tief)
+
+// Kettenmaße der Kappe (A2, Achse x)
+k2_aussen = L + 1;
+k2_stiel_u = L - wand - 1.5 - 2;
+k2_spitze = k2_stiel_u + 1 - 0.2;
+k2_sockel = k2_spitze - taster_h + 2;   // Stirnfläche der Tasterbrücke
+
+// ---- Innenteile ------------------------------------------------------
+module innenteile() {
+    dome(schrauben, zs, z_innen);
+    board_auflage(bx, by, zs, wand, wand + tasche_l, [12, 30, 48], y_stuetze);
+    board_niederhalter(bx, by, z_pcb + pcb_d, z_innen, [12, 46]);
+    // Antenne im Kanal halten
+    for (x = [24, 44]) translate([x, by + board_b + 0.7, z_pcb + antenne_d + 0.5]) cube([2, B - wand - (by + board_b + 0.7), z_innen - z_pcb - antenne_d]);
+    // Akku-Anschlag am Ende
+    translate([akku_x + akku_fl, akku_y + 4, wand - 0.01]) cube([1.2, akku_fb - 8, 3]);
+
+    if (variante == "A") {
+        // Sockel für den Platinentaster
+        difference() {
+            translate([ta_x - 5, ta_y - 5, wand - 0.01]) cube([10, 10, kA_sockel - wand]);
+            translate([ta_x - 3.45, ta_y - 3.45, kA_sockel - 2]) cube([6.9, 6.9, 3]);
+            for (d = [-2.25, 2.25]) translate([ta_x + d - 0.75, ta_y - 6, kA_sockel - 3.5]) cube([1.5, 12, 4]);
+        }
+        // Verstärkung unter der Mulde
+        translate([ta_x, ta_y, H - 4]) cylinder(d = 24, h = 3);
+        // Motortasche an der Rückwand
+        rahmen(wand + tasche_l + 2, B - wand - motor_b - 1.5, motor_l + 1, motor_b + 1);
+    } else {
+        // Tasterbrücke quer über die Breite, Motor darunter
+        difference() {
+            translate([k2_sockel - 3, wand - 0.01, t2_z - 3.45 + 0.7]) cube([3, B - 2 * wand + 0.02, zs - (t2_z - 3.45 + 0.7)]);
+            translate([k2_sockel - 2, t2_y - 3.45, t2_z - 3.45]) cube([3, 6.9, 6.9]);
+            for (d = [-2.25, 2.25]) translate([k2_sockel - 4, t2_y + d - 0.75, t2_z - 5]) cube([5, 1.5, 10]);
+        }
+        rahmen(akku_x + akku_fl + 1.5, B / 2 - (motor_l + 1) / 2, motor_b + 1, motor_l + 1);
+    }
+}
+
+// ---- Außenteile (ragen über die Grundform) ---------------------------
+module aussenteile() {
+    if (variante == "A2")
+        for (s = [-1, 1]) translate([L - 1, t2_y + s * 13 - 1.5, 3]) rbox([4, 3, H - 6], 1);
+}
+
+// ---- Schnitte durch beide Schalen ------------------------------------
+module schnitte() {
+    dom_bohrungen(schrauben, zs, senkung = rueckseite == "keine");
+    oled_fenster(bx + oled_mitte_x, by + oled_mitte_y, H);
+    usb_oeffnung(by + usb_mitte_y, z_pcb + pcb_d + usb_mitte_ueber_pcb);
+    translate([bx + rst_x, by + rst_y, z_innen - 1]) cylinder(d = 2, h = wand + 2);
+    if (variante == "A") {
+        translate([ta_x, ta_y, H - wand]) cylinder(d = 22, h = wand + 1);
+        translate([ta_x, ta_y, kA_flansch - 0.5]) cylinder(d = kappe_loch, h = H);
+    } else {
+        translate([L - wand - 1, t2_y, t2_z]) rotate([0, 90, 0]) cylinder(d = kappe_loch, h = wand + 6);
+    }
+}
+
+module koerper_roh() {
+    wandschale(L, B, H);
+    intersection() { innenteile(); aussenform(L, B, H); }
+    aussenteile();
+}
+
+module hinten() difference() {
+    intersection() { koerper_roh(); unterhalb(zs); }
+    falz_nut(L, B, H, zs);
+    schnitte();
+}
+
+module vorne() difference() {
+    union() { intersection() { koerper_roh(); oberhalb(zs); } falz_lippe(L, B, H, zs); }
+    schnitte();
+}
+
+// ---- Tasterkappe -----------------------------------------------------
+module kappe() {
+    if (variante == "A") {
+        difference() {
+            union() {
+                translate([0, 0, kA_flansch]) cylinder(d = kappe_d, h = kA_oben - kA_flansch);
+                translate([0, 0, kA_flansch - 1.5]) cylinder(d = 19, h = 1.5);
+                translate([0, 0, kA_stiel_u]) cylinder(d = 5, h = 4.01);
+            }
+            translate([0, 0, kA_stiel_u - 1]) cylinder(d = fuehrung_d, h = 2);
+        }
+    } else {
+        difference() {
+            union() {
+                translate([L - wand, 0, 0]) rotate([0, 90, 0]) cylinder(d = kappe_d, h = k2_aussen - (L - wand));
+                translate([L - wand - 1.5, -10, -6]) cube([1.5, 20, 12]);
+                translate([k2_stiel_u, 0, 0]) rotate([0, 90, 0]) cylinder(d = 5, h = 2.01);
+            }
+            translate([k2_stiel_u - 1, 0, 0]) rotate([0, 90, 0]) cylinder(d = fuehrung_d, h = 2);
+        }
+    }
+}
+module kappe_einbaulage()
+    if (variante == "A") translate([ta_x, ta_y, 0]) kappe();
+    else translate([0, t2_y, t2_z]) kappe();
+
+// ---- Rückseiten: Clip oder Öse, gehalten von den Gehäuseschrauben ----
+platte_t = 2.5;
+module platte() difference() {
+    translate([0, 0, -platte_t]) linear_extrude(platte_t)
+        offset(r = rundung) offset(delta = -rundung) square([L, B]);
+    for (p = schrauben) translate([p[0], p[1], -platte_t - 1]) {
+        cylinder(d = schraube_d, h = platte_t + 2);
+        cylinder(d = kopf_d, h = kopf_t + 1);
+    }
+}
+module clip() {
+    platte();
+    zw = 25; zx = L / 2 - zw / 2; spalt = 3.3; zt = 2.2;
+    // Wurzel oben, Zunge nach unten
+    translate([zx, B - 6, -platte_t - spalt - zt]) cube([zw, 6, spalt + zt + 0.01]);
+    translate([zx, 8, -platte_t - spalt - zt]) cube([zw, B - 6 - 8 + 0.01, zt]);
+    // Auflaufschräge an der Spitze
+    hull() {
+        translate([zx, 8, -platte_t - spalt - zt]) cube([zw, 0.01, zt]);
+        translate([zx, 4, -platte_t - spalt - zt - 1.8]) cube([zw, 0.01, 1]);
+    }
+    // Klemmnoppe
+    translate([zx, 13, -platte_t - spalt]) rotate([0, 90, 0]) cylinder(r = 1, h = zw, $fn = 24);
+}
+module oese() {
+    platte();
+    translate([L / 2, B + 3, -platte_t]) difference() {
+        hull() { cylinder(d = 10, h = platte_t); translate([-7, -6, 0]) cube([14, 1, platte_t]); }
+        translate([0, 0, -1]) cylinder(d = 5, h = platte_t + 2);
+    }
+}
+
+// ---- Attrappen -------------------------------------------------------
+module attrappen() {
+    attrappe_board(bx, by, z_b0);
+    attrappe_akku(akku_x + spiel, akku_y + spiel);
+    attrappe_antenne(wand + 10, by + board_b + 0.5 + kanal / 2, z_pcb + antenne_d / 2 + 0.3);
+}
+
+// ---- Ausgabe ---------------------------------------------------------
+module rueck() if (rueckseite == "clip") clip(); else if (rueckseite == "oese") oese();
+
+// Einbaulage (für den 3D-Viewer), ohne Drehung in Drucklage
+if (teil == "e_vorne") vorne();
+else if (teil == "e_hinten") hinten();
+else if (teil == "e_kappe") kappe_einbaulage();
+else if (teil == "e_clip") clip();
+else if (teil == "e_oese") oese();
+else if (teil == "e_board") attrappe_board(bx, by, z_b0);
+else if (teil == "e_akku") attrappe_akku(akku_x + spiel, akku_y + spiel);
+else if (teil == "e_antenne") attrappe_antenne(wand + 10, by + board_b + 0.5 + kanal / 2, z_pcb + antenne_d / 2 + 0.3);
+// Drucklage
+else if (teil == "vorne") translate([0, 0, H]) rotate([180, 0, 0]) vorne();   // Druck: Display nach unten
+else if (teil == "hinten") hinten();
+else if (teil == "kappe") kappe();
+else if (teil == "clip") translate([0, 0, platte_t]) clip();
+else if (teil == "oese") translate([0, 0, platte_t]) oese();
+else if (teil == "zusammenbau") {
+    color("#e9f1ef") hinten();
+    color("#cfe3df") vorne();
+    color("#c62828") kappe_einbaulage();
+    color("#9fc9c4") rueck();
+} else {
+    // Explosion
+    color("#cfe3df") translate([0, 0, 30]) vorne();
+    color("#c62828") translate(variante == "A" ? [0, 0, 45] : [18, 0, 0]) kappe_einbaulage();
+    if (attrappen) translate([0, 0, 12]) attrappen();
+    color("#e9f1ef") hinten();
+    color("#9fc9c4") translate([0, 0, -15]) rueck();
+}

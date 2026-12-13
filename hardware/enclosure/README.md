@@ -1,0 +1,72 @@
+# Gehäuse (3D-Druck)
+
+> **Status: Entwurf 1, noch nicht gedruckt.** Alle Bauteilmaße sind gemessen. Einige Lagen auf dem Board sind noch **Annahmen** (siehe unten). Vor dem ersten Druck messen oder eine Passprobe drucken.
+
+Parametrische OpenSCAD-Modelle für alle Geräte. Alle Maße stehen zentral in [`lib/masse.scad`](lib/masse.scad). Nach einer Messung nur dort ändern und neu exportieren.
+
+| Gerät | Datei | Varianten | Außenmaß |
+|---|---|---|---|
+| `SOS-01` | [`sos-01/sos01.scad`](sos-01/sos01.scad) | `A`: Taster vorn · `A2`: Taster an der Stirnseite | A: 81 × 36,5 × 25 mm · A2: 68 (mit Rippen 71) × 36,5 × 25 mm |
+| `GW-PRAXIS`, `GW-HOME` | [`gateway/gateway.scad`](gateway/gateway.scad) | G1: Laschen an die Wand · G2: Laschen an den Fuß | 66 × 40 × 25 mm, mit Laschen 90 mm breit |
+
+<p align="center">
+  <img src="renders/a2_explosion.png" alt="SOS-01 Variante A2 in Explosionsdarstellung: Deckel mit Displayfenster, Board und Akku als Attrappen, Boden mit Tasterbrücke, rote Tasterkappe an der Stirnseite, Clip-Platte darunter" width="32%">
+  <img src="renders/a_explosion.png" alt="SOS-01 Variante A in Explosionsdarstellung: Deckel mit Tastermulde, rote Kappe darüber, Board und Akku, Boden mit Tastersockel, Clip-Platte" width="32%">
+  <img src="renders/gw_explosion.png" alt="Gateway in Explosionsdarstellung: Deckel mit Lüftungsschlitzen, Board und Puffer-Akku, Boden mit Laschen und Antennenblock, Fuß für G2" width="32%">
+</p>
+
+## Aufbau
+
+- Zwei Halbschalen mit Falz, Trennebene auf Höhe der Platinenunterseite.
+- **Boden (`hinten`)**: Akkufach, Auflage für die Platine, Tastersockel bzw. Tasterbrücke, Motortasche (Platzhalter), bei den Gateways Laschen mit Langlöchern.
+- **Deckel (`vorne`)**: Displayfenster mit Fase, Niederhalter für die Platine, Nadelloch für RST, Gewindeeinsätze.
+- **USB** an der linken Stirnseite, **Antenne** bei SOS-01 innen im Kanal an der Oberseite, bei den Gateways durch eine Tülle oben senkrecht nach außen.
+- **SOS-01 Rückseite**: Gürtelclip (`clip`) oder Platte mit Öse (`oese`). Beide werden von den drei Gehäuseschrauben gehalten und sind tauschbar.
+- **Gateway G2**: der Fuß (`fuss`) wird mit den beiden Laschen verschraubt. Ohne Fuß ist es G1.
+
+Der Platinentaster (6,5 × 6,5 mm) sitzt in einer Tasche, die Beinchen gehen durch Schlitze nach hinten. Die gedruckte Kappe (Ø 16 mm) drückt mit einer Führung (Ø 3,4 mm) auf den Stößel. Sie ist durch einen Flansch unverlierbar.
+
+## Druck
+
+| Teil | Material | Lage | Stützen |
+|---|---|---|---|
+| `vorne` | PETG | Display nach unten (STL ist schon gedreht) | keine |
+| `hinten` | PETG | Rückseite nach unten | keine (Tasterbrücke A2 wird überbrückt) |
+| `kappe` | PETG | Kappenoberseite nach unten | keine |
+| `clip` | PETG | Platte nach unten | nur unter der Clipzunge |
+| `oese` | PETG | Platte nach unten | keine |
+| `fuss` | PETG | Bodenplatte nach unten (STL ist schon gedreht) | keine |
+
+Empfehlung: 0,2 mm Schichthöhe, 3 Wandlinien, 20 % Füllung. Kein Filament mit Metall- oder Carbonanteil (dämpft das Funksignal).
+
+## Kleinteile
+
+| Teil | Anzahl | Verwendung |
+|---|---|---|
+| Gewindeeinsatz M2, Bohrung 3,2 mm, ≤ 5 mm lang | 3 je Gehäuse | im Deckel |
+| Zylinderschraube M2 × 20 | 3 je Gehäuse | SOS-01 mit Clip/Öse, Gateway mit Puffer-Akku |
+| Schraube M3 × 10 + Mutter | 2 | nur G2, Laschen an den Fuß |
+
+## Annahmen – vor dem Druck messen
+
+Diese Werte in `lib/masse.scad` sind noch nicht gemessen:
+
+| Parameter | Annahme | Wirkt auf |
+|---|---|---|
+| `antenne_d` | 5 mm | Breite des Antennenkanals (SOS-01), Tülle (Gateway) |
+| `pcb_unten` | 2,5 mm | Trennebene, Platinenauflage, USB-Höhe |
+| `oled_mitte_x`, `oled_mitte_y` | 34 / 14 mm | Lage des Displayfensters |
+| `usb_mitte_y`, `usb_mitte_ueber_pcb` | 13 / 1,5 mm | USB-Öffnung |
+| `rst_x`, `rst_y` | 4 / 4 mm | Nadelloch für RST |
+| `motor_*` | 15 × 8 × 5 mm | Motortasche (Motor noch nicht vorhanden) |
+
+## Export
+
+```sh
+cd hardware/enclosure
+sh export.sh            # alle Teile in Drucklage nach stl/
+```
+
+Einzelteil: `openscad -D 'variante="A2"' -D 'teil="vorne"' -o a2_vorne.stl sos-01/sos01.scad`
+
+Erstellt und gerendert mit [OpenSCAD](https://openscad.org) 2026.10.11 und dem Manifold-Backend (`--backend=manifold`).

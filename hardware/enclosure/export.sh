@@ -1,0 +1,15 @@
+#!/bin/sh
+# Exportiert alle Druckteile in Drucklage nach stl/ (binäres STL).
+# Aufruf aus hardware/enclosure:  sh export.sh
+set -e
+cd "$(dirname "$0")"
+mkdir -p stl
+ex() { f=$1; out=$2; shift 2; echo "→ stl/$out"; openscad --backend=manifold --export-format=binstl "$@" -o "stl/$out" "$f" >/dev/null 2>&1; }
+for v in A A2; do
+  for t in vorne hinten kappe clip oese; do
+    ex sos-01/sos01.scad "sos01_${v}_${t}.stl" -D "variante=\"$v\"" -D "teil=\"$t\""
+  done
+done
+for t in vorne hinten fuss; do
+  ex gateway/gateway.scad "gateway_${t}.stl" -D "teil=\"$t\"" -D 'puffer_akku=true'
+done
