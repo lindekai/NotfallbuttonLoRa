@@ -15,6 +15,35 @@ Parametrische OpenSCAD-Modelle für alle Geräte. Alle Maße stehen zentral in [
   <img src="renders/gw_explosion.png" alt="Gateway in Explosionsdarstellung: Deckel mit Lüftungsschlitzen, Board und Puffer-Akku, Boden mit Laschen und Antennenblock, Fuß für G2" width="32%">
 </p>
 
+## Passprobe – zuerst drucken
+
+[`passprobe/passprobe.scad`](passprobe/passprobe.scad) druckt nur, was zum Prüfen nötig ist. Beide Teile zusammen brauchen rund 10 g PETG bei Volldruck (Rahmen 2,9 cm³, Plättchen 4,8 cm³), also deutlich weniger als ein Gehäuse. Druck ohne Stützen, Platte nach unten.
+
+<p align="center"><img src="renders/passprobe.png" alt="Passprobe: oben der dünnwandige Board-Rahmen mit Displayfenster, RST-Loch, USB-Öffnung und Sichtfenstern; unten das Toleranz-Plättchen mit Kappenloch, Tastertasche, Kappenstiel, Antennenloch, Einsatzdom, Schraubenloch und separater Testscheibe" width="60%"></p>
+
+**Board-Rahmen** (`passprobe_rahmen.stl`): Board mit dem Display nach unten einlegen.
+
+| Prüfen | Passt, wenn … |
+|---|---|
+| Board in der Tasche | es ohne Druck hineinfällt und höchstens 0,5 mm wackelt |
+| Displayfenster | die leuchtende Fläche ganz frei liegt (Board einschalten) |
+| USB-Öffnung | der Stecker mit Überwurf ganz einrastet |
+| RST-Loch | eine Büroklammer den Taster trifft und auslöst |
+| Rahmenhöhe | der Akkustecker nicht über den Rand ragt |
+
+**Toleranz-Plättchen** (`passprobe_toleranz.stl`), von links nach rechts:
+
+| Element | Passt, wenn … |
+|---|---|
+| Kappenloch Ø 16,4 + Testscheibe Ø 16 | die Scheibe leicht durchgeht, ohne zu klemmen |
+| Tastertasche 6,9 × 6,9 | der Platinentaster hineinfällt und nicht kippt |
+| Kappenstiel mit Führung Ø 3,4 | er sich auf den Stößel setzen lässt, ohne den Taster auszulösen |
+| Antennenloch Ø 3,9 | der Antennenstab sich durchschieben lässt und stehen bleibt |
+| Dom mit Einsatzloch Ø 3,2 | der M2-Gewindeeinsatz sich mit dem Lötkolben gerade eindrücken lässt |
+| Schraubenloch Ø 2,4 | eine M2-Schraube ohne Gewalt durchgeht |
+
+Weicht etwas ab, den Wert in `lib/masse.scad` ändern (meist `spiel`, `kappe_loch`, `einsatz_d` oder eine Board-Lage) und neu exportieren.
+
 ## Aufbau
 
 - Zwei Halbschalen mit Falz, Trennebene auf Höhe der Platinenunterseite.

@@ -13,3 +13,6 @@ done
 for t in vorne hinten fuss; do
   ex gateway/gateway.scad "gateway_${t}.stl" -D "teil=\"$t\"" -D 'puffer_akku=true'
 done
+for t in rahmen toleranz; do
+  ex passprobe/passprobe.scad "passprobe_${t}.stl" -D "teil=\"$t\""
+done
