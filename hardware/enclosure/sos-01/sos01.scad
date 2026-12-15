@@ -23,18 +23,18 @@ kappe_korr = 0;            // Kappenstiel länger (+) / kürzer (−) in mm; Lee
 
 // ---- Ableitungen -----------------------------------------------------
 kanal   = 5.5;                          // Antennenkanal neben dem Board, Platz für Koaxbogen und Schraubendom
-tasche_l = board_l + 2 * spiel;         // 53
-tasche_b = board_b + 2 * spiel;         // 27
+tasche_l = board_l + 2 * board_spiel;         // 52,4
+tasche_b = board_b + 2 * board_spiel;         // 26,4
 zone    = variante == "A" ? 24 : 11;    // Tasterbereich hinter dem Board
-L = 2 * wand + tasche_l + zone;         // A: 81, A2: 68
-B = 2 * wand + tasche_b + kanal;        // 36,5
+L = 2 * wand + tasche_l + zone;         // A: 80,4, A2: 67,4
+B = 2 * wand + tasche_b + kanal;        // 35,9
 z_b0  = wand + akku_h + akku_luft + spiel;   // Unterkante Board-Bereich (12)
 z_pcb = z_b0 + pcb_unten;                     // Platinenunterseite = Trennebene
 zs = z_pcb;
 H = z_b0 + board_h + wand;                    // 25
 z_innen = H - wand;
 
-bx = wand + spiel; by = wand + spiel;   // Board-Ursprung
+bx = wand + board_spiel; by = wand + board_spiel;   // Board-Ursprung
 akku_x = wand + akku_kabel_raum; akku_y = wand;   // Akkufach (inkl. Spiel)
 akku_fl = akku_l + 2 * spiel; akku_fb = akku_b + 2 * spiel;
 y_stuetze = akku_y + akku_fb + 0.2;     // Stützen oberhalb des Akkus

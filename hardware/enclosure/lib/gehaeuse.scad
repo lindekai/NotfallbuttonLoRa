@@ -40,14 +40,14 @@ module falz_lippe(L, B, H, zs)
         translate([-500, -500, zs - falz_h + 0.2]) cube([1000, 1000, falz_h - 0.2 + 0.01]);
     }
 
-// Schraubendome: Gewindeeinsatz oben (vorderes Teil), Durchgang unten
+// Schraubendome: Gewinde bzw. Gewindeeinsatz oben (vorderes Teil), Durchgang unten
 module dome(pos, zs, z_innen_oben)
     for (p = pos) translate([p[0], p[1], 0]) cylinder(d = dom_d, h = z_innen_oben);
 
 module dom_bohrungen(pos, zs, senkung = false)
     for (p = pos) translate([p[0], p[1], 0]) {
         translate([0, 0, -1]) cylinder(d = schraube_d, h = zs + 1.01);
-        translate([0, 0, zs - 0.01]) cylinder(d = einsatz_d, h = einsatz_t);
+        translate([0, 0, zs - 0.01]) cylinder(d = dom_loch_d, h = einsatz_t);
         if (senkung) translate([0, 0, -1]) cylinder(d = kopf_d, h = kopf_t + 1);
     }
 

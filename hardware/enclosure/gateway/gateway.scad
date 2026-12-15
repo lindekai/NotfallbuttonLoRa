@@ -19,17 +19,17 @@ antenne_typ = "sma";       // "sma": Einbaubuchse oben rechts · "stab": mitgeli
 attrappen = true;
 
 // ---- Ableitungen -----------------------------------------------------
-tasche_l = board_l + 2 * spiel;   // 53
-tasche_b = board_b + 2 * spiel;   // 27
-L = 2 * wand + tasche_l + 9;      // 66, rechts Platz für Lüftung
-B = 2 * wand + tasche_b + 9;      // 40, oben Platz für das Antennenkabel
+tasche_l = board_l + 2 * board_spiel;   // 52,4
+tasche_b = board_b + 2 * board_spiel;   // 26,4
+L = 2 * wand + tasche_l + 9;      // 65,4, rechts Platz für Lüftung
+B = 2 * wand + tasche_b + 9;      // 39,4, oben Platz für das Antennenkabel
 z_b0  = puffer_akku ? wand + akku_h + akku_luft + spiel : wand + 1;
 z_pcb = z_b0 + pcb_unten;
 zs = z_pcb;
 H = z_b0 + board_h + wand;        // mit Akku 25, ohne 16
 z_innen = H - wand;
 
-bx = wand + spiel; by = wand + spiel;
+bx = wand + board_spiel; by = wand + board_spiel;
 akku_fl = akku_l + 2 * spiel; akku_fb = akku_b + 2 * spiel;
 y_stuetze = wand + akku_fb + 0.2;
 

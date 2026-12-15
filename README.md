@@ -71,7 +71,7 @@ Basis sind vier Heltec WiFi LoRa 32 mit Antennen. Revision, Funkchip und Frequen
 
 ## Gehäuse
 
-Alle Geräte erhalten kleine, selbst entworfene Gehäuse für den 3D-Druck – der Mini mit großem, ertastbarem Taster, die Gateways für eine feste Montage mit gut platzierter Antenne. Quelldateien und druckfertige Dateien liegen unter [`hardware/enclosure/`](hardware/enclosure/README.md) (Entwurf 2, noch nicht gedruckt; zuerst die Passprobe). Maße werden ausschließlich an der echten Hardware gemessen. Einen 3D-Viewer und eine Beschreibung der Tastermechanik mit Schaltplan gibt es unter [`hardware/enclosure/ansichten/`](hardware/enclosure/ansichten/README.md) zum lokalen Öffnen im Browser.
+Alle Geräte erhalten kleine, selbst entworfene Gehäuse für den 3D-Druck – der Mini mit großem, ertastbarem Taster, die Gateways für eine feste Montage mit gut platzierter Antenne. Quelldateien und druckfertige Dateien liegen unter [`hardware/enclosure/`](hardware/enclosure/README.md) (Entwurf 3 nach der ersten Passprobe; als Nächstes Passprobe 2). Maße werden ausschließlich an der echten Hardware gemessen. Einen 3D-Viewer und eine Beschreibung der Tastermechanik mit Schaltplan gibt es unter [`hardware/enclosure/ansichten/`](hardware/enclosure/ansichten/README.md) zum lokalen Öffnen im Browser.
 
 ## Projektphasen
 

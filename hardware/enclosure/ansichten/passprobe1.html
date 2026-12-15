@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passprobe 1 – Auswertung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Archivo:wght@600;700&display=swap">
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0}
+img{max-width:100%}
+/* Layout: Werkstattblatt – Maßzeichnung oben, Prüfprotokoll als Liste, Ausblick auf Passprobe 2 */
+:root {
+  --bg: #f5f6f4; --panel: #ffffff; --fg: #1d2421; --muted: #5d6762; --line: #d4d9d5;
+  --petg: #2f3a36; --pcb: #e9ece6; --glass: #c9dbe0; --oled: #10161a; --pixel: #4aa8e8;
+  --old: #c0392b; --new: #1f8a5b; --warn: #b7791f; --accent: #1f6f8b;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #131816; --panel: #1b2220; --fg: #e4e9e6; --muted: #9aa5a0; --line: #2f3936;
+  --petg: #0b0f0e; --pcb: #3a423e; --glass: #3d5560; --oled: #05080a; --pixel: #5bb6f2;
+  --old: #ef6b5b; --new: #4cc38a; --warn: #e0a84a; --accent: #5fb4d1; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #131816; --panel: #1b2220; --fg: #e4e9e6; --muted: #9aa5a0; --line: #2f3936;
+  --petg: #0b0f0e; --pcb: #3a423e; --glass: #3d5560; --oled: #05080a; --pixel: #5bb6f2;
+  --old: #ef6b5b; --new: #4cc38a; --warn: #e0a84a; --accent: #5fb4d1; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 32px; }
+header { display: grid; gap: 6px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(26px, 4vw, 36px)/1.1 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 600 20px/1.2 var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lead { color: var(--muted); }
+section { display: grid; gap: 14px; }
+.sheet { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.scroll { overflow-x: auto; }
+svg text { font-family: var(--mono); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 22px; height: 0; border-top: 2px solid; display: inline-block; }
+.sw.old { border-color: var(--old); border-top-style: dashed; }
+.sw.new { border-color: var(--new); }
+.sw.box { height: 12px; border: 0; border-radius: 2px; }
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; width: fit-content; }
+.toggle button { font: 500 13px var(--body); padding: 7px 14px; border: 0; background: transparent; color: var(--fg); cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.fig { display: grid; gap: 8px; min-width: 0; }
+.fig figcaption { font-size: 13px; color: var(--muted); }
+.fig img { border-radius: 4px; background: #f8f8f8; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+td.num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; font: 500 12px/1 var(--mono); padding: 4px 8px; border-radius: 99px; white-space: nowrap; border: 1px solid currentColor; }
+.ok { color: var(--new); } .chg { color: var(--accent); } .open { color: var(--warn); }
+.group td { font: 600 13px var(--display); color: var(--muted); background: transparent; padding-top: 18px; }
+.domes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.dome { display: grid; justify-items: center; gap: 6px; text-align: center; font-size: 13px; }
+.dome b { font: 600 16px var(--mono); }
+@media (prefers-reduced-motion: no-preference) { .win-new { transition: opacity .25s ease; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">NotfallbuttonLoRa · Gehäuse · 14.12.2026</div>
+    <h1>Passprobe 1 – Auswertung</h1>
+    <p class="lead">Ergebnis des ersten Probedrucks (PETG) am Heltec WiFi LoRa 32 V2. Die drei Änderungen stecken in Entwurf 3; die zweite Passprobe prüft sie nach.</p>
+  </header>
+
+  <section>
+    <h2>Displayfenster: Draufsicht auf das Board</h2>
+    <p>Gemessen: links (USB-Seite) waren 1,2 mm der schwarzen Fläche verdeckt, rechts zeigte das Fenster 3,5 mm Glas und Flexkabel. Das neue Fenster deckt die schwarze Fläche genau ab.</p>
+    <div class="sheet">
+      <div class="toggle" role="group" aria-label="Fenster anzeigen">
+        <button type="button" id="btn-both" aria-pressed="true">Alt und neu</button>
+        <button type="button" id="btn-old" aria-pressed="false">Alt</button>
+        <button type="button" id="btn-new" aria-pressed="false">Neu</button>
+      </div>
+      <div class="scroll">
+        <svg id="board" viewBox="-60 -80 700 470" width="100%" style="min-width:560px; display:block" role="img" aria-label="Maßstäbliche Draufsicht des Boards mit schwarzer Displayfläche, altem und neuem Displayfenster">
+          <!-- Maßstab 10 px = 1 mm; x ab USB-Kante, y ab RST-Längskante (unten) -->
+          <rect x="0" y="0" width="520" height="260" rx="10" fill="var(--pcb)" stroke="var(--line)" stroke-width="2"/>
+          <!-- USB-Buchse -->
+          <rect x="-12" y="70" width="50" height="80" rx="4" fill="var(--muted)" opacity=".55"/>
+          <text x="13" y="165" font-size="13" fill="var(--muted)" text-anchor="middle">USB</text>
+          <!-- RST -->
+          <rect x="25" y="205" width="30" height="30" rx="3" fill="var(--muted)" opacity=".45"/>
+          <text x="40" y="252" font-size="12" fill="var(--muted)" text-anchor="middle">RST</text>
+          <!-- U.FL -->
+          <circle cx="495" cy="22" r="9" fill="var(--muted)" opacity=".55"/>
+          <path d="M495 13 V-36" stroke="var(--muted)" stroke-width="1"/><text x="495" y="-44" font-size="12" fill="var(--muted)" text-anchor="middle">Antenne (U.FL)</text>
+          <!-- Displayglas + Flex -->
+          <rect x="185" y="35" width="315" height="185" rx="3" fill="var(--glass)"/>
+          <rect x="462" y="80" width="38" height="95" fill="var(--new)" opacity=".35"/>
+          <text x="481" y="200" font-size="11" fill="var(--muted)" text-anchor="middle">Flex</text>
+          <!-- schwarze Displayfläche 19,8–44,5 × y 7,8–21,8 -->
+          <rect x="198" y="42" width="247" height="140" fill="var(--oled)"/>
+          <g fill="var(--pixel)" font-size="15" font-weight="500">
+            <text x="212" y="80">Received Size - packages:</text>
+            <text x="212" y="118">With RSSI -db</text>
+            <text x="212" y="160">Packet 0 sent done</text>
+          </g>
+          <!-- altes Fenster 21–48 -->
+          <g id="win-old">
+            <rect x="210" y="42" width="270" height="140" fill="none" stroke="var(--old)" stroke-width="3" stroke-dasharray="9 6"/>
+            <path d="M198 -8 H210 M198 -14 V-2 M210 -14 V-2" stroke="var(--old)" stroke-width="2"/>
+            <text x="204" y="-20" font-size="13" fill="var(--old)" text-anchor="middle">1,2 verdeckt</text>
+            <path d="M445 -8 H480 M445 -14 V-2 M480 -14 V-2" stroke="var(--old)" stroke-width="2"/>
+            <text x="430" y="-20" font-size="13" fill="var(--old)" text-anchor="middle">3,5 zu viel</text>
+          </g>
+          <!-- neues Fenster 19,8–44,5 -->
+          <g id="win-new" class="win-new">
+            <rect x="198" y="42" width="247" height="140" fill="none" stroke="var(--new)" stroke-width="3"/>
+          </g>
+          <!-- Bemaßung -->
+          <g font-size="13" fill="var(--fg)" stroke="var(--muted)">
+            <path d="M0 300 V320 M198 290 V320 M445 290 V320 M520 300 V320" stroke-width="1"/>
+            <path d="M0 312 H198 M198 312 H445" stroke-width="1"/>
+            <text x="99" y="305" text-anchor="middle" stroke="none">19,8</text>
+            <text x="321" y="305" text-anchor="middle" stroke="none">24,7 Fenster neu (alt 27)</text>
+            <path d="M0 360 H520" stroke-width="1"/>
+            <path d="M0 350 V370 M520 350 V370" stroke-width="1"/>
+            <text x="260" y="352" text-anchor="middle" stroke="none">Board 52</text>
+            <path d="M560 0 V260 M550 0 H570 M550 260 H570" stroke-width="1"/>
+            <text x="574" y="135" stroke="none">26</text>
+            <path d="M321.5 182 V200" stroke="var(--new)" stroke-width="1"/>
+            <text x="321.5" y="214" text-anchor="middle" stroke="none" fill="var(--new)" font-size="12">Mitte x 32,15 (alt 34,5)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i class="sw old"></i>altes Fenster 27 × 14</span>
+        <span><i class="sw new"></i>neues Fenster 24,7 × 14</span>
+        <span><i class="sw box" style="background:var(--oled)"></i>schwarze Displayfläche (gemessen)</span>
+        <span><i class="sw box" style="background:var(--glass)"></i>Glas</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Board-Spiel</h2>
+    <div class="grid2">
+      <div class="sheet">
+        <p>Das Board ließ sich in Länge und Breite je etwa 1 mm verschieben. Genau so war es konstruiert (0,5 mm je Seite), der Drucker hat maßhaltig gedruckt. Neu gibt es einen eigenen Wert nur für das Board; der Akku behält 0,5 mm.</p>
+        <table>
+          <thead><tr><th></th><th>alt</th><th>neu</th></tr></thead>
+          <tbody>
+            <tr><td>Spiel je Seite</td><td class="num">0,5</td><td class="num">0,2</td></tr>
+            <tr><td>Tasche</td><td class="num">53 × 27</td><td class="num">52,4 × 26,4</td></tr>
+            <tr><td>Luft gesamt</td><td class="num">1,0</td><td class="num">0,4</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sheet">
+        <p>Die Gehäuse werden dadurch 0,6 mm kürzer und schmaler (Außenmaße in mm):</p>
+        <table>
+          <thead><tr><th>Gehäuse</th><th>alt</th><th>neu</th></tr></thead>
+          <tbody>
+            <tr><td>SOS-01 A</td><td class="num">81 × 36,5</td><td class="num">80,4 × 35,9</td></tr>
+            <tr><td>SOS-01 A2</td><td class="num">68 × 36,5</td><td class="num">67,4 × 35,9</td></tr>
+            <tr><td>Gateway</td><td class="num">66 × 40</td><td class="num">65,4 × 39,4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prüfprotokoll</h2>
+    <div class="sheet scroll">
+      <table>
+        <thead><tr><th>Prüfpunkt</th><th>Ergebnis</th><th>Folge</th></tr></thead>
+        <tbody>
+          <tr class="group"><td colspan="3">Board-Rahmen</td></tr>
+          <tr><td>Board in der Tasche</td><td><span class="pill chg">zu locker</span></td><td><span class="mono">board_spiel</span> 0,5 → 0,2</td></tr>
+          <tr><td>Displayfenster Länge</td><td><span class="pill chg">versetzt</span></td><td>Mitte 34,5 → 32,15, Länge 27 → 24,7</td></tr>
+          <tr><td>Displayfenster Breite</td><td><span class="pill ok">passt</span></td><td>–</td></tr>
+          <tr><td>USB-Öffnung</td><td><span class="pill ok">passt</span></td><td>–</td></tr>
+          <tr><td>RST-Loch</td><td><span class="pill ok">passt</span></td><td>–</td></tr>
+          <tr><td>Rahmenhöhe / Akkustecker</td><td><span class="pill ok">passt</span></td><td>–</td></tr>
+          <tr class="group"><td colspan="3">Toleranz-Plättchen</td></tr>
+          <tr><td>Kappenloch Ø 16,4 / Testscheibe Ø 16</td><td><span class="pill ok">passt</span></td><td>–</td></tr>
+          <tr><td>Tastertasche 6,9 × 6,9</td><td><span class="pill ok">passt</span></td><td>–</td></tr>
+          <tr><td>Kappenführung Ø 3,4 auf dem Stößel</td><td><span class="pill ok">passt</span></td><td>–</td></tr>
+          <tr><td>Antennenloch Ø 3,9</td><td><span class="pill ok">passt</span></td><td>–</td></tr>
+          <tr><td>Gewindeeinsatz Ø 3,2</td><td><span class="pill chg">entfällt</span></td><td>Gewinde selbst schneiden, Kernloch Ø 1,6</td></tr>
+          <tr><td>Schraubenloch Ø 2,4</td><td><span class="pill open">nicht getestet</span></td><td>in Passprobe 2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Passprobe 2</h2>
+    <div class="grid2">
+      <figure class="fig" style="margin:0">
+        <img src="../renders/passprobe.png" alt="Render der zweiten Passprobe: Board-Rahmen mit neuem, kürzerem Displayfenster; Toleranz-Plättchen mit Kappenloch, Tastertasche, Kappenstiel, Antennenloch, drei Domen mit Kernloch und Schraubenloch, daneben die Testscheibe">
+        <figcaption>Render aus OpenSCAD, Drucklage. Rahmen mit neuem Spiel und Fenster, Plättchen mit drei Domen.</figcaption>
+      </figure>
+      <div class="sheet">
+        <p>Statt des Einsatzdoms hat das Plättchen drei Dome mit verschiedenem Kernloch. In alle drei ein M2-Gewinde schneiden und den Dom wählen, dessen Gewinde fest hält, ohne dass er reißt.</p>
+        <div class="domes" aria-label="Kernlöcher der drei Dome">
+          <div class="dome"><svg viewBox="-34 -34 68 68" width="68" height="68" aria-hidden="true"><circle r="30" fill="var(--petg)"/><circle r="7.5" fill="var(--bg)"/></svg><b>Ø 1,5</b>an der Seite der Testscheibe</div>
+          <div class="dome"><svg viewBox="-34 -34 68 68" width="68" height="68" aria-hidden="true"><circle r="30" fill="var(--petg)"/><circle r="8" fill="var(--bg)"/></svg><b>Ø 1,6</b>Mitte, Standardwert</div>
+          <div class="dome"><svg viewBox="-34 -34 68 68" width="68" height="68" aria-hidden="true"><circle r="30" fill="var(--petg)"/><circle r="8.5" fill="var(--bg)"/></svg><b>Ø 1,7</b>außen</div>
+        </div>
+        <p class="lead">Außerdem prüfen: Board sitzt mit 0,2 mm Spiel ohne Klemmen, schwarze Fläche liegt ganz im Fenster, M2-Schraube geht durch das Loch Ø 2,4.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const btns = { both: document.getElementById('btn-both'), old: document.getElementById('btn-old'), new: document.getElementById('btn-new') };
+  const gOld = document.getElementById('win-old'), gNew = document.getElementById('win-new');
+  function show(mode) {
+    gOld.style.display = mode === 'new' ? 'none' : '';
+    gNew.style.display = mode === 'old' ? 'none' : '';
+    for (const [k, b] of Object.entries(btns)) b.setAttribute('aria-pressed', String(k === mode));
+  }
+  for (const [k, b] of Object.entries(btns)) b.addEventListener('click', () => show(k));
+})();
+</script>
+</body>
+</html>

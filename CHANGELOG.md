@@ -29,4 +29,5 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - `hardware/enclosure/ansichten/`: 3D-Viewer, Tasterseite (Mechanik-Animation, Schaltplan, Breadboard) und Konzept-Mockups als lokale HTML-Seiten; `render.sh` und `ansichten/viewer_daten.sh` zum Neuerzeugen von Renderbildern und Viewer-Daten.
 
 ### Geändert
+- Gehäuse Entwurf 3 nach erster Passprobe: eigener Parameter `board_spiel` (0,2 mm je Seite statt 0,5), Displayfenster gemessen versetzt und auf 24,7 mm gekürzt, Schraubendome mit Kernloch für selbst geschnittenes M2-Gewinde (`befestigung`, `gewinde_kern_d`; Gewindeeinsatz bleibt als Option). Toleranz-Plättchen mit drei Kernloch-Domen (1,5/1,6/1,7) statt Einsatzdom.
 - `README.md` neu gestaltet: Banner, Status-Badges, eingebundene Grafiken, Geräte, Gehäuse, Phasenübersicht, Autor.

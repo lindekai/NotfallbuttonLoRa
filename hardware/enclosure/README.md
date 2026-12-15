@@ -1,13 +1,13 @@
 # Gehäuse (3D-Druck)
 
-> **Status: Entwurf 2 (Taster überarbeitet), noch nicht gedruckt.** Alle Board-Maße sind gemessen oder aus Fotos mit dem Board als Maßstab abgeleitet. Der Vibrationsmotor fehlt noch (Platzhalter). Vor dem ersten Komplettdruck eine Passprobe drucken.
+> **Status: Entwurf 3, erste Passprobe ausgewertet (2026-12-14).** Board-Spiel auf 0,2 mm je Seite verringert, Displayfenster nach Messung versetzt und gekürzt, Schrauben jetzt mit selbst geschnittenem M2-Gewinde statt Gewindeeinsatz. Der Vibrationsmotor fehlt noch (Platzhalter). Vor dem ersten Komplettdruck die zweite Passprobe drucken.
 
 Parametrische OpenSCAD-Modelle für alle Geräte. Alle Maße stehen zentral in [`lib/masse.scad`](lib/masse.scad). Nach einer Messung nur dort ändern und neu exportieren.
 
 | Gerät | Datei | Varianten | Außenmaß |
 |---|---|---|---|
-| `SOS-01` | [`sos-01/sos01.scad`](sos-01/sos01.scad) | `A`: Taster vorn · `A2`: Taster an der Stirnseite | A: 81 × 36,5 × 25 mm · A2: 68 (mit Rippen 71) × 36,5 × 25 mm |
-| `GW-PRAXIS`, `GW-HOME` | [`gateway/gateway.scad`](gateway/gateway.scad) | G1: Laschen an die Wand · G2: Laschen an den Fuß | 66 × 40 × 25 mm, mit Laschen 90 mm breit |
+| `SOS-01` | [`sos-01/sos01.scad`](sos-01/sos01.scad) | `A`: Taster vorn · `A2`: Taster an der Stirnseite | A: 80,4 × 35,9 × 25 mm · A2: 67,4 (mit Rippen 70,4) × 35,9 × 25 mm |
+| `GW-PRAXIS`, `GW-HOME` | [`gateway/gateway.scad`](gateway/gateway.scad) | G1: Laschen an die Wand · G2: Laschen an den Fuß | 65,4 × 39,4 × 25 mm, mit Laschen 89,4 mm breit |
 
 <p align="center">
   <img src="renders/a2_explosion.png" alt="SOS-01 Variante A2 in Explosionsdarstellung: Deckel mit Displayfenster, Board und Akku als Attrappen, Boden mit Tasterbrücke, rote Tasterkappe an der Stirnseite, Clip-Platte darunter" width="32%">
@@ -19,7 +19,7 @@ Parametrische OpenSCAD-Modelle für alle Geräte. Alle Maße stehen zentral in [
 
 [`passprobe/passprobe.scad`](passprobe/passprobe.scad) druckt nur, was zum Prüfen nötig ist. Beide Teile zusammen brauchen rund 10 g PETG bei Volldruck (Rahmen 2,9 cm³, Plättchen 4,8 cm³), also deutlich weniger als ein Gehäuse. Druck ohne Stützen, Platte nach unten.
 
-<p align="center"><img src="renders/passprobe.png" alt="Passprobe: oben der dünnwandige Board-Rahmen mit Displayfenster, RST-Loch, USB-Öffnung und Sichtfenstern; unten das Toleranz-Plättchen mit Kappenloch, Tastertasche, Kappenstiel, Antennenloch, Einsatzdom, Schraubenloch und separater Testscheibe" width="60%"></p>
+<p align="center"><img src="renders/passprobe.png" alt="Passprobe: oben der dünnwandige Board-Rahmen mit Displayfenster, RST-Loch, USB-Öffnung und Sichtfenstern; unten das Toleranz-Plättchen mit Kappenloch, Tastertasche, Kappenstiel, Antennenloch, drei Dome mit Kernloch, Schraubenloch und separater Testscheibe" width="60%"></p>
 
 **Board-Rahmen** (`passprobe_rahmen.stl`): Board mit dem Display nach unten einlegen.
 
@@ -39,10 +39,23 @@ Parametrische OpenSCAD-Modelle für alle Geräte. Alle Maße stehen zentral in [
 | Tastertasche 6,9 × 6,9 | der Platinentaster hineinfällt und nicht kippt |
 | Kappenstiel mit Führung Ø 3,4 | er sich auf den Stößel setzen lässt, ohne den Taster auszulösen |
 | Antennenloch Ø 3,9 | der Antennenstab sich durchschieben lässt und stehen bleibt |
-| Dom mit Einsatzloch Ø 3,2 | der M2-Gewindeeinsatz sich mit dem Lötkolben gerade eindrücken lässt |
+| Drei Dome mit Kernloch Ø 1,5 / 1,6 / 1,7 (kleinstes auf der Seite der Testscheibe) | sich mit dem M2-Gewindebohrer ein Gewinde schneiden lässt, das eine M2-Schraube fest hält, ohne dass der Dom reißt. Den besten Wert als `gewinde_kern_d` eintragen |
 | Schraubenloch Ø 2,4 | eine M2-Schraube ohne Gewalt durchgeht |
 
-Weicht etwas ab, den Wert in `lib/masse.scad` ändern (meist `spiel`, `kappe_loch`, `einsatz_d` oder eine Board-Lage) und neu exportieren.
+Weicht etwas ab, den Wert in `lib/masse.scad` ändern (meist `board_spiel`, `kappe_loch`, `gewinde_kern_d` oder eine Board-Lage) und neu exportieren.
+
+### Ergebnis Passprobe 1 (2026-12-14)
+
+| Prüfpunkt | Ergebnis | Änderung |
+|---|---|---|
+| Board in der Tasche | ca. 1 mm Luft in Länge und Breite, zu locker | neuer Parameter `board_spiel` = 0,2 je Seite (Akku behält `spiel` = 0,5); Gehäuse dadurch 0,6 mm kleiner |
+| Displayfenster Länge | links (USB-Seite) 1,2 mm der schwarzen Fläche verdeckt, rechts 3,5 mm zu lang | `oled_mitte_x` 34,5 → 32,15, `oled_fenster_l` 27 → 24,7 |
+| Displayfenster Breite, USB, RST, Rahmenhöhe | passen | – |
+| Kappenloch, Tastertasche, Kappenführung, Antennenloch | passen | – |
+| Gewindeeinsatz | nicht getestet; Entscheidung: Gewinde selbst schneiden | `befestigung = "gewinde"`, Kernloch `gewinde_kern_d` = 1,6 |
+| Schraubenloch Ø 2,4 | nicht getestet | in Passprobe 2 |
+
+Passprobe 2 (`passprobe_rahmen.stl`, `passprobe_toleranz.stl`, schon neu exportiert) prüft das neue Spiel, das neue Fenster, die Kernlöcher 1,5/1,6/1,7 und das Schraubenloch. Auswertung mit Maßzeichnung: [`ansichten/passprobe1.html`](ansichten/passprobe1.html).
 
 ## Aufbau
 
@@ -80,7 +93,7 @@ Empfehlung: 0,2 mm Schichthöhe, 3 Wandlinien, 20 % Füllung. Kein Filament mit 
 
 | Teil | Anzahl | Verwendung |
 |---|---|---|
-| Gewindeeinsatz M2, Bohrung 3,2 mm, ≤ 5 mm lang | 3 je Gehäuse | im Deckel |
+| M2-Gewindebohrer | 1 | Gewinde in die drei Dome im Deckel schneiden (Kernloch `gewinde_kern_d`). Alternativ `befestigung = "einsatz"`: Gewindeeinsatz M2, Bohrung 3,2 mm, ≤ 5 mm lang |
 | Zylinderschraube M2 × 20 | 3 je Gehäuse | SOS-01 mit Clip/Öse, Gateway mit Puffer-Akku |
 | Schraube M3 × 10 + Mutter | 2 | nur G2, Laschen an den Fuß |
 | SMA-Einbaukabel U.FL → SMA mit Mutter | 1 je Gateway | Buchse von innen einsetzen, Mutter außen, dann Antenne aufschrauben |
@@ -94,7 +107,8 @@ Empfehlung: 0,2 mm Schichthöhe, 3 Wandlinien, 20 % Füllung. Kein Filament mit 
 | `pcb_unten` | 3,5 mm (Akkustecker, höchstes Bauteil unten) | gemessen |
 | `usb_mitte_ueber_pcb` | 1,25 mm (Buchse 2,5 hoch) | gemessen |
 | `rst_x`, `rst_y` | 4 / 4 mm | gemessen |
-| `oled_mitte_x`, `oled_mitte_y` | 34,5 / 14,8 mm, Fenster 27 × 14 | aus Foto, Board als Maßstab |
+| `oled_mitte_x`, `oled_mitte_y` | 32,15 / 14,8 mm, Fenster 24,7 × 14 | Länge in der Passprobe gemessen (schwarze Fläche x 19,8–44,5), Breite bestätigt |
+| `board_spiel` | 0,2 mm je Seite | Passprobe: 0,5 mm war zu locker |
 | `usb_mitte_y` | 13 mm | aus Foto |
 | Akkustecker | unten an der USB-Seite, x 1–7, y 8,5–17, Einstecken von der Platinenmitte | aus Foto |
 | SMA-Buchse | Gewinde Ø 6 (rund) × 11, Schlüsselweite 8, Antenne braucht 3 mm Gewinde | gemessen |

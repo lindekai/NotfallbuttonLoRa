@@ -29,9 +29,9 @@ pcb_unten = 3.5;           // Akkustecker unter der Platine, gemessen (höchstes
 usb_mitte_ueber_pcb = 1.25;// Buchse 2,5 hoch, gemessen
 rst_x = 4;                 // RST-Taster, gemessen
 rst_y = 4;
-oled_mitte_x = 34.5;       // dunkle Displayfläche ca. 27 × 14, aus Foto (Board als Maßstab)
-oled_mitte_y = 14.8;
-oled_fenster_l = 27;
+oled_mitte_x = 32.15;      // schwarze Displayfläche x 19,8–44,5 (Passprobe 2026-12-14)
+oled_mitte_y = 14.8;       // Breite in der Passprobe bestätigt
+oled_fenster_l = 24.7;
 oled_fenster_b = 14;
 usb_mitte_y = 13;          // aus Foto
 // Akkustecker unten an der USB-Seite, Einstecken von der Platinenmitte her (aus Foto):
@@ -58,15 +58,19 @@ motor_h = 5;
 
 // ---- KONSTRUKTION ----------------------------------------------------
 wand = 2;              // Wandstärke
-spiel = 0.5;           // Spiel um jedes Bauteil (je Seite)
+spiel = 0.5;           // Spiel um Akku und andere Bauteile (je Seite)
+board_spiel = 0.2;     // Spiel um das Board (je Seite); 0,5 war in der Passprobe zu locker
 akku_luft = 1;         // Luft über dem Akku (LiPo dehnt sich)
 rundung = 3;           // Kantenradius außen
 falz_h = 1.5;          // Falz zwischen den Halbschalen
 falz_d = 1;
 falz_spiel = 0.15;
 
+befestigung = "gewinde"; // "gewinde": M2 direkt in den Dom schneiden · "einsatz": Gewindeeinsatz
+gewinde_kern_d = 1.6;  // Kernloch für M2-Gewindebohrer (in der 2. Passprobe 1,5/1,6/1,7 prüfen)
 einsatz_d = 3.2;       // Gewindeeinsatz M2 (Bohrung)
-einsatz_t = 5;
+einsatz_t = 5;         // Tiefe der Bohrung oben im Dom (Gewinde oder Einsatz)
+dom_loch_d = befestigung == "gewinde" ? gewinde_kern_d : einsatz_d;
 schraube_d = 2.4;      // Durchgang M2
 kopf_d = 4.4;          // Senkung Zylinderkopf M2
 kopf_t = 1.5;
