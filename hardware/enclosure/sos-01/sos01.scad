@@ -160,6 +160,11 @@ module kappe() {
         }
     }
 }
+// Drucklage: Oberseite (Fingerfläche) auf der Platte, Stiel oben
+module kappe_drucklage()
+    if (variante == "A") translate([0, 0, kA_oben]) rotate([180, 0, 0]) kappe();
+    else translate([0, 0, k2_aussen]) rotate([0, 90, 0]) kappe();
+
 module kappe_einbaulage()
     if (variante == "A") translate([ta_x, ta_y, 0]) kappe();
     else translate([0, t2_y, t2_z]) kappe();
@@ -218,7 +223,7 @@ else if (teil == "e_antenne") attrappe_antenne(wand + 10, by + board_b + 0.5 + k
 // Drucklage
 else if (teil == "vorne") translate([0, 0, H]) rotate([180, 0, 0]) vorne();   // Druck: Display nach unten
 else if (teil == "hinten") hinten();
-else if (teil == "kappe") kappe();
+else if (teil == "kappe") kappe_drucklage();   // Druck: Kappenoberseite nach unten
 else if (teil == "clip") translate([0, 0, platte_t]) clip();
 else if (teil == "oese") translate([0, 0, platte_t]) oese();
 else if (teil == "zusammenbau") {

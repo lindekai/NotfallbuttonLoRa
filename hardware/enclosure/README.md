@@ -82,7 +82,7 @@ Mechanik mit Animation, Schaltplan und Breadboard-Aufbau: [`ansichten/taster.htm
 |---|---|---|---|
 | `vorne` | PETG | Display nach unten (STL ist schon gedreht) | keine |
 | `hinten` | PETG | Rückseite nach unten | keine (Tasterbrücke A2 wird überbrückt) |
-| `kappe`, `kappe_kurz`, `kappe_lang` | PETG | Kappenoberseite nach unten | keine |
+| `kappe`, `kappe_kurz`, `kappe_lang` | PETG (PLA reicht für Probedrucke) | Kappenoberseite nach unten (STL ist schon gedreht) | A: keine · A2: Stützen nur von der Druckplatte unter den Laschen |
 | `clip` | PETG | Platte nach unten | nur unter der Clipzunge |
 | `oese` | PETG | Platte nach unten | keine |
 | `fuss` | PETG | Bodenplatte nach unten (STL ist schon gedreht) | keine |
@@ -135,4 +135,4 @@ Einzelteil: `openscad -D 'variante="A2"' -D 'teil="vorne"' -o a2_vorne.stl sos-0
 
 Unter [`ansichten/`](ansichten/README.md) liegen drei HTML-Seiten: der 3D-Viewer aller Teile, die Tastermechanik mit Schaltplan und die ersten Konzept-Mockups.
 
-Erstellt und gerendert mit [OpenSCAD](https://openscad.org) 2026.10.11 und dem Manifold-Backend (`--backend=manifold`).
+Erstellt und gerendert mit [OpenSCAD](https://openscad.org) 2026.10.11 (Kappen ab Drucklage-Korrektur: 2026.12.14) und dem Manifold-Backend (`--backend=manifold`).

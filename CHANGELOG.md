@@ -31,3 +31,6 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 ### Geändert
 - Gehäuse Entwurf 3 nach erster Passprobe: eigener Parameter `board_spiel` (0,2 mm je Seite statt 0,5), Displayfenster gemessen versetzt und auf 24,7 mm gekürzt, Schraubendome mit Kernloch für selbst geschnittenes M2-Gewinde (`befestigung`, `gewinde_kern_d`; Gewindeeinsatz bleibt als Option). Toleranz-Plättchen mit drei Kernloch-Domen (1,5/1,6/1,7) statt Einsatzdom.
 - `README.md` neu gestaltet: Banner, Status-Badges, eingebundene Grafiken, Geräte, Gehäuse, Phasenübersicht, Autor.
+
+### Behoben
+- SOS-01-Tasterkappen (A und A2, alle drei Längen) wurden in Einbaulage statt in Drucklage exportiert: A stand auf dem Stiel, A2 lag auf der Seite. Neues Modul `kappe_drucklage()` legt die Fingerfläche auf die Druckplatte; STL mit OpenSCAD 2026.12.14 neu exportiert. Drucktabelle ergänzt: A ohne Stützen, A2 mit Stützen von der Druckplatte unter den Laschen; PLA reicht für Probedrucke.
