@@ -10,6 +10,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - `README.md` mit Projektzweck, Status und Grundregeln.
 - `.gitignore` für macOS-Dateien, Secrets, lokale Konfiguration und Build-Artefakte.
 - `CHANGELOG.md`.
+- `CODE.md` Abschnitt 17: Totmannschaltung als Zeitalarm vorgesehen (Details offen); Ruhe- und Lagealarm nur als Konzept notiert.
 - `docs/hardware-inventory.md`: Erfassungsbogen für Phase 0 mit Sicherheitshinweisen, Identifikationsmerkmalen und Tabelle je Board (alle Werte `OFFEN`).
 - Grafiken unter `docs/images/` (SVG, automatisch hell/dunkel): Banner, Architektur, Bedienung und Vibrationsmuster, Alarm- und Eskalationsablauf.
 - `CODE.md` §16: Ergänzungen zu 3D-druckbaren Gehäusen, Darstellung im Repository und Autorschaft.
@@ -33,4 +34,5 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 - `README.md` neu gestaltet: Banner, Status-Badges, eingebundene Grafiken, Geräte, Gehäuse, Phasenübersicht, Autor.
 
 ### Behoben
+- Explosionsdarstellung SOS-01 Variante A (Render `a_explosion.png` und 3D-Viewer): Die Kappe war über dem Deckel gezeigt und sah dadurch aus, als werde sie von außen aufgesteckt. Sie liegt jetzt zwischen Deckel und Taster, mit dem Flansch nach unten. Die Kappe wird von innen eingesetzt; README-Text entsprechend präzisiert. Am Modell und an den STLs hat sich nichts geändert.
 - SOS-01-Tasterkappen (A und A2, alle drei Längen) wurden in Einbaulage statt in Drucklage exportiert: A stand auf dem Stiel, A2 lag auf der Seite. Neues Modul `kappe_drucklage()` legt die Fingerfläche auf die Druckplatte; STL mit OpenSCAD 2026.12.14 neu exportiert. Drucktabelle ergänzt: A ohne Stützen, A2 mit Stützen von der Druckplatte unter den Laschen; PLA reicht für Probedrucke.

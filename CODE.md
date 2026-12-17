@@ -262,6 +262,26 @@ NotfallbuttonLoRa/
 - Alleiniger Autor des Projekts ist der Projektinhaber (`lindekai`). Commits, Dokumente und Dateien enthalten keine Hinweise auf eingesetzte KI-Werkzeuge.
 - Lizenz: **MIT** (`LICENSE`).
 
+## 17. Ergänzungen (2026-12-17)
+
+### Totmannschaltung: Zeitalarm
+
+- Vorgesehen ist ein **Zeitalarm**. Ist er eingeschaltet, muss die Person in festen Abständen am `SOS-01` quittieren. Bleibt die Quittung aus, löst das Gerät nach einer Vorwarnung per Vibration einen SOS aus, so wie beim langen Druck.
+- Dafür ist keine zusätzliche Hardware nötig: Taster und Vibrationsmotor sind schon vorgesehen.
+- Offen:
+  - Intervall und Dauer der Vorwarnung
+  - Ein- und Ausschalten am Gerät
+  - Bedienung zum Quittieren, unterscheidbar vom kurzen Druck für das Display und vom langen Druck für SOS
+  - eigenes Vibrationsmuster für die Vorwarnung
+  - Kennzeichnung im Alarmprotokoll, ob ein SOS durch Zeitalarm oder durch Tastendruck ausgelöst wurde
+- Das Gateway soll auch melden, wenn ein Gerät keine Lebenszeichen mehr sendet, etwa bei leerem Akku oder fehlender Funkverbindung (siehe Abschnitt 9, Heartbeats).
+
+### Nur als Konzept notiert, nicht geplant
+
+- **Ruhealarm**: Alarm, wenn sich die Person eine festgelegte Zeit nicht bewegt.
+- **Lagealarm**: Alarm, wenn das Gerät längere Zeit waagerecht liegt, zum Beispiel nach einem Sturz.
+- Beide bräuchten einen Beschleunigungssensor im `SOS-01` (z. B. LIS3DH) sowie Platz und Verdrahtung im Gehäuse. Sie werden derzeit nicht umgesetzt.
+
 ---
 
 **Erste konkrete Aufgabe an den Coding-Agenten:** Phase 0 anhand der tatsächlich vorhandenen Boards abschließen; danach die kleinste lauffähige Arduino-IDE-Firmware für **Phase 1 LoRa-Funklabor** implementieren. Keine Frequenzen, Pins oder Boardrevisionen erraten. Erst einen prüfbaren Arbeitsplan vorlegen, dann mit der Umsetzung beginnen.

@@ -233,8 +233,9 @@ else if (teil == "zusammenbau") {
     color("#9fc9c4") rueck();
 } else {
     // Explosion
-    color("#cfe3df") translate([0, 0, 30]) vorne();
-    color("#c62828") translate(variante == "A" ? [0, 0, 45] : [18, 0, 0]) kappe_einbaulage();
+    // A: Kappe wird von innen eingesetzt (Flansch unter dem Muldenboden), daher zwischen Deckel und Board
+    color("#cfe3df") translate([0, 0, variante == "A" ? 50 : 30]) vorne();
+    color("#c62828") translate(variante == "A" ? [0, 0, 27] : [18, 0, 0]) kappe_einbaulage();
     if (attrappen) translate([0, 0, 12]) attrappen();
     color("#e9f1ef") hinten();
     color("#9fc9c4") translate([0, 0, -15]) rueck();

@@ -11,7 +11,7 @@ Parametrische OpenSCAD-Modelle für alle Geräte. Alle Maße stehen zentral in [
 
 <p align="center">
   <img src="renders/a2_explosion.png" alt="SOS-01 Variante A2 in Explosionsdarstellung: Deckel mit Displayfenster, Board und Akku als Attrappen, Boden mit Tasterbrücke, rote Tasterkappe an der Stirnseite, Clip-Platte darunter" width="32%">
-  <img src="renders/a_explosion.png" alt="SOS-01 Variante A in Explosionsdarstellung: Deckel mit Tastermulde, rote Kappe darüber, Board und Akku, Boden mit Tastersockel, Clip-Platte" width="32%">
+  <img src="renders/a_explosion.png" alt="SOS-01 Variante A in Explosionsdarstellung: Deckel mit Tastermulde, darunter die rote Kappe mit dem Flansch nach unten (wird von innen eingesetzt), Board und Akku, Boden mit Tastersockel, Clip-Platte" width="32%">
   <img src="renders/gw_explosion.png" alt="Gateway in Explosionsdarstellung: Deckel mit Lüftungsschlitzen, Board und Puffer-Akku, Boden mit Laschen und Antennenblock, Fuß für G2" width="32%">
 </p>
 
@@ -70,7 +70,7 @@ Passprobe 2 (`passprobe_rahmen.stl`, `passprobe_toleranz.stl`, schon neu exporti
 
 Der Platinentaster (6,5 × 6,5 mm) sitzt in einer Tasche. Die gedruckte Kappe (Ø 16 mm) drückt mit einer Führung (Ø 3,4 mm) direkt auf den Stößel. Eine Feder gibt es nicht, der Taster stellt die Kappe selbst zurück. Der Hub ist klein: 0,2 mm Leerweg (`kappe_leerweg`) plus der Schaltweg des Tasters (typisch ca. 0,25 mm, nicht gemessen).
 
-- **A**: Taster auf einem Sockel im Boden, Beinchen durch Schlitze. Die Kappe hängt mit einem runden Flansch Ø 19 unter dem Muldenboden, ihre Oberseite liegt 1 mm über dem Muldenboden und 1 mm unter der Gehäuseoberfläche.
+- **A**: Taster auf einem Sockel im Boden, Beinchen durch Schlitze. Die Kappe wird von innen durch das Loch im Muldenboden (Ø 16,4) gesteckt und hängt mit einem runden Flansch Ø 19 darunter, ihre Oberseite liegt 1 mm über dem Muldenboden und 1 mm unter der Gehäuseoberfläche.
 - **A2**: Taster in einer Brücke quer über dem Motor (Achse 12 mm über der Unterseite). Hinter dem Taster 3 mm Material, acht Löcher für die Beinchen (beide Drehlagen), Tasche unten mit 0,8 mm Boden, oben hält eine Rippe im Deckel. Die Kappe hängt mit Laschen 20 × 16,5 mm innen an der Stirnwand, das Loch hat Ø 16,4.
 - **Kappe in drei Längen**: Die Maßkette aus Boden, Sockel bzw. Brücke, Falz, Deckel und Kappe kann beim Druck um 0,2–0,3 mm abweichen. Deshalb gibt es je Variante `kappe_kurz` (Leerweg 0,4 mm), `kappe` (0,2 mm) und `kappe_lang` (0 mm). Im zugeschraubten Gehäuse prüfen: Die Kappe darf ohne Berührung nicht auslösen und muss beim Drücken deutlich klicken.
 
