@@ -56,7 +56,7 @@ Die Zuordnung zu den Rollen (`SOS-01`, `GW-PRAXIS`, `GW-HOME`, `TEST-04`) erfolg
 
 | Komponente | Status | Notizen |
 |---|---|---|
-| LiPo-Akku (neu) | vorhanden, Maße gemessen | MakerFocus 1100 mAh, 3,7 V, 4,07 Wh (Aufdruck), mit Schutzschaltung. **47 × 28 × 8,5 mm** (ohne Kabel, dickste Stelle). Steckertyp und **Polarität** vor Anschluss prüfen: OFFEN |
+| LiPo-Akku (neu) | vorhanden, Maße gemessen | MakerFocus 1100 mAh, 3,7 V, 4,07 Wh (Aufdruck), mit Schutzschaltung. **47 × 28 × 8,5 mm** (ohne Kabel, dickste Stelle). **Polarität** am Board-Stecker geprüft: passt (2026-12-18). Stecker passt in die Board-Buchse, Akku lädt über Micro-USB am Board (2026-12-18). Ladestrom und Spannungsmessung in der Firmware: OFFEN / ZU MESSEN |
 | SOS-Taster | vorhanden, Maße gemessen | Platinentaster **6,5 × 6,5 mm**, Höhe **5 mm** (ohne Pins), Stößel rund **Ø 3,2 mm**. Schließer/Öffner: OFFEN |
 | ERM-Vibrationsmotor (iPhone 4 GSM) | OFFEN – noch nicht vorhanden; Maße, Spannung/Strom ZU MESSEN | Nur über MOSFET/Treiber mit Freilaufdiode, nie direkt am GPIO |
 | 3D-Drucker | PETG möglich | Modell, Bauraum, Düse: OFFEN |

@@ -6,7 +6,7 @@ Parametrische OpenSCAD-Modelle für alle Geräte. Alle Maße stehen zentral in [
 
 | Gerät | Datei | Varianten | Außenmaß |
 |---|---|---|---|
-| `SOS-01` | [`sos-01/sos01.scad`](sos-01/sos01.scad) | `A`: Taster vorn · `A2`: Taster an der Stirnseite | A: 80,4 × 35,9 × 25 mm · A2: 67,4 (mit Rippen 70,4) × 35,9 × 25 mm |
+| `SOS-01` | [`sos-01/sos01.scad`](sos-01/sos01.scad) | `A`: Taster vorn in einer Mulde · `A3`: Taster vorn, flacher Deckel · `A2`: Taster an der Stirnseite | A, A3: 80,4 × 35,9 × 25 mm · A2: 67,4 (mit Rippen 70,4) × 35,9 × 25 mm |
 | `GW-PRAXIS`, `GW-HOME` | [`gateway/gateway.scad`](gateway/gateway.scad) | G1: Laschen an die Wand · G2: Laschen an den Fuß | 65,4 × 39,4 × 25 mm, mit Laschen 89,4 mm breit |
 
 <p align="center">
@@ -62,6 +62,10 @@ Passprobe 2 (`passprobe_rahmen.stl`, `passprobe_toleranz.stl`, schon neu exporti
 - Zwei Halbschalen mit Falz, Trennebene auf Höhe der Platinenunterseite.
 - **Boden (`hinten`)**: Akkufach, Auflage für die Platine, Tastersockel bzw. Tasterbrücke, Motortasche (Platzhalter), bei den Gateways Laschen mit Langlöchern.
 - **Deckel (`vorne`)**: Displayfenster mit Fase, Niederhalter für die Platine, Nadelloch für RST, Gewindeeinsätze.
+- **SOS-01: Anschläge für die Platine im Deckel**. Ohne sie rutschte die Platine beim Test von den Niederhaltern (2026-12-18).
+  - Antennenseite: zwei Haken bei x 12 und 30. Über der Platine sitzt ein 2,7 mm dicker Block, der zugleich niederhält; an der Platinenkante nur eine 1 mm dünne Nase, 0,25 mm Luft zum Antennenstab. Bei x 46 frei für den Koaxbogen.
+  - A und A3: zusätzlich ein 2 mm dicker Anschlag am Platinenende zum Taster. Bei A2 hält dort die Tasterbrücke.
+  - Der Antennenstab muss in den Haltern im Kanal liegen, sonst klemmt er an den Nasen. Das Koaxkabel vom U.FL-Stecker (Mitte der Platinenkante) im Bogen in den Kanal legen, nicht über den Taster.
 - **USB** an der linken Stirnseite. **Antenne** bei SOS-01 innen im Kanal an der Oberseite. Bei den Gateways standardmäßig eine **SMA-Einbaubuchse** oben rechts (`antenne_typ = "sma"`): Wand dort 4 mm, innen eine Sechskant-Tasche für den festen Sechskant am Buchsenkörper, damit sich die Buchse mit rundem Gewinde nicht mitdreht. Alternativ `antenne_typ = "stab"`: mitgelieferte biegsame Antenne durch eine Tülle.
 - **SOS-01 Rückseite**: Gürtelclip (`clip`) oder Platte mit Öse (`oese`). Beide werden von den drei Gehäuseschrauben gehalten und sind tauschbar.
 - **Gateway G2**: der Fuß (`fuss`) wird mit den beiden Laschen verschraubt. Ohne Fuß ist es G1.
@@ -71,6 +75,7 @@ Passprobe 2 (`passprobe_rahmen.stl`, `passprobe_toleranz.stl`, schon neu exporti
 Der Platinentaster (6,5 × 6,5 mm) sitzt in einer Tasche. Die gedruckte Kappe (Ø 16 mm) drückt mit einer Führung (Ø 3,4 mm) direkt auf den Stößel. Eine Feder gibt es nicht, der Taster stellt die Kappe selbst zurück. Der Hub ist klein: 0,2 mm Leerweg (`kappe_leerweg`) plus der Schaltweg des Tasters (typisch ca. 0,25 mm, nicht gemessen).
 
 - **A**: Taster auf einem Sockel im Boden, Beinchen durch Schlitze. Die Kappe wird von innen durch das Loch im Muldenboden (Ø 16,4) gesteckt und hängt mit einem runden Flansch Ø 19 darunter, ihre Oberseite liegt 1 mm über dem Muldenboden und 1 mm unter der Gehäuseoberfläche.
+- **A3**: wie A, aber der Deckel ist flach, ohne Mulde. Die Kappe sitzt in einem Loch Ø 16,4 mit 0,5-mm-Fase, ihre Oberseite liegt `kappe_versenkt` = 1 mm unter der Oberfläche. Der Flansch hält unter einer 4 mm dicken Wand. Boden und Kappe sind dieselben wie bei A (`sos01_A_hinten.stl`, `sos01_A_kappe*.stl`), nur der Deckel `sos01_A3_vorne.stl` ist eigen. Entwurf, Druck im Test.
 - **A2**: Taster in einer Brücke quer über dem Motor (Achse 12 mm über der Unterseite). Hinter dem Taster 3 mm Material, acht Löcher für die Beinchen (beide Drehlagen), Tasche unten mit 0,8 mm Boden, oben hält eine Rippe im Deckel. Die Kappe hängt mit Laschen 20 × 16,5 mm innen an der Stirnwand, das Loch hat Ø 16,4.
 - **Kappe in drei Längen**: Die Maßkette aus Boden, Sockel bzw. Brücke, Falz, Deckel und Kappe kann beim Druck um 0,2–0,3 mm abweichen. Deshalb gibt es je Variante `kappe_kurz` (Leerweg 0,4 mm), `kappe` (0,2 mm) und `kappe_lang` (0 mm). Im zugeschraubten Gehäuse prüfen: Die Kappe darf ohne Berührung nicht auslösen und muss beim Drücken deutlich klicken.
 

@@ -3,6 +3,7 @@
 //
 //   variante = "A"  : Taster vorn neben dem Display (Mulde)
 //   variante = "A2" : Taster an der Stirnseite zwischen zwei Rippen
+//   variante = "A3" : wie A, aber flacher Deckel ohne Mulde, Kappe versenkt im Loch
 //
 // Teile: "vorne" (Deckel mit Display), "hinten" (Boden mit Akku),
 //        "kappe" (Tasterkappe), "clip" (Gürtelclip), "oese" (Platte mit Öse),
@@ -19,13 +20,15 @@ variante = "A2";
 teil = "explosion";
 rueckseite = "clip";       // "clip" | "oese" | "keine" (für Zusammenbau/Explosion)
 attrappen = true;          // Board, Akku, Antenne zur Kontrolle einblenden
+kappe_versenkt = 1;        // A3: Kappenoberseite unter der Gehäuseoberfläche in mm
 kappe_korr = 0;            // Kappenstiel länger (+) / kürzer (−) in mm; Leerweg = kappe_leerweg − kappe_korr
 
 // ---- Ableitungen -----------------------------------------------------
 kanal   = 5.5;                          // Antennenkanal neben dem Board, Platz für Koaxbogen und Schraubendom
 tasche_l = board_l + 2 * board_spiel;         // 52,4
 tasche_b = board_b + 2 * board_spiel;         // 26,4
-zone    = variante == "A" ? 24 : 11;    // Tasterbereich hinter dem Board
+vA = variante == "A" || variante == "A3";   // Taster vorn (A, A3)
+zone    = vA ? 24 : 11;    // Tasterbereich hinter dem Board
 L = 2 * wand + tasche_l + zone;         // A: 80,4, A2: 67,4
 B = 2 * wand + tasche_b + kanal;        // 35,9
 z_b0  = wand + akku_h + akku_luft + spiel;   // Unterkante Board-Bereich (12)
@@ -48,7 +51,8 @@ bruecke_u = wand + motor_h + 0.75;                 // Unterkante Tasterbrücke (
 t2_y = B / 2; t2_z = bruecke_u + 0.8 + 3.45;       // Tasterachse (12)
 
 // Kettenmaße der Kappe (A, Achse z)
-kA_oben = H - wand + 1;                 // Kappe 1 mm über Muldenboden, 1 mm unter der Oberfläche
+kA_oben = variante == "A3" ? H - kappe_versenkt   // A3: flacher Deckel, Kappe im Loch versenkt
+        : H - wand + 1;                 // A: Kappe 1 mm über Muldenboden, 1 mm unter der Oberfläche
 kA_flansch = H - 4;                     // Unterkante Wand unter der Mulde
 kA_stiel_u = kA_flansch - 1.5 - 4;
 kA_spitze = kA_stiel_u + 1 - kappe_leerweg;   // Stößelspitze
@@ -67,19 +71,31 @@ module innenteile() {
     dome(schrauben, zs, z_innen);
     board_auflage(bx, by, zs, wand, wand + tasche_l, [12, 30, 48], y_stuetze);
     board_niederhalter(bx, by, z_pcb + pcb_d, z_innen, [12, 46]);
+    // Seitliche Anschläge im Deckel bis auf Platinenhöhe, sonst rutscht die Platine von den
+    // Niederhaltern (Test A3, 2026-12-18).
+    // Antennenseite: Haken aus Niederhalter und Nase. Über der Platine 2,7 mm dicker Block
+    // (Randstreifen mit den Lötaugen, keine Bauteile), nur die Nase an der Platinenkante ist 1 mm
+    // dünn und 1,4 mm lang (zum Antennenstab 0,25 mm Luft). Nicht bei x 46: dort bleibt der Koaxbogen frei.
+    hk_y = by + board_b + board_spiel;   // Innenkante der Nase
+    for (x = [12, 30]) {
+        translate([x, by + board_b - 1.5, z_pcb + pcb_d]) cube([3, hk_y + 1 - (by + board_b - 1.5), z_innen - z_pcb - pcb_d + 0.01]);
+        translate([x, hk_y, zs + 0.2]) cube([3, 1, z_pcb + pcb_d - zs - 0.2 + 0.01]);
+    }
+    // Ende zum Taster (A, A3; bei A2 hält die Tasterbrücke): 2 mm dick, 0,5 mm Luft zum Kappenflansch.
+    if (vA) translate([wand + tasche_l, by + 2, zs + 0.2]) cube([2, board_b - 11, z_innen - zs - 0.2 + 0.01]);
     // Antenne im Kanal halten
     for (x = [24, 44]) translate([x, by + board_b + 0.7, z_pcb + antenne_d + 0.5]) cube([2, B - wand - (by + board_b + 0.7), z_innen - z_pcb - antenne_d]);
     // Akku-Anschlag am Ende
     translate([akku_x + akku_fl, akku_y + 4, wand - 0.01]) cube([1.2, akku_fb - 8, 3]);
 
-    if (variante == "A") {
+    if (vA) {
         // Sockel für den Platinentaster
         difference() {
             translate([ta_x - 5, ta_y - 5, wand - 0.01]) cube([10, 10, kA_sockel - wand]);
             translate([ta_x - 3.45, ta_y - 3.45, kA_sockel - 2]) cube([6.9, 6.9, 3]);
             for (d = [-2.25, 2.25]) translate([ta_x + d - 0.75, ta_y - 6, kA_sockel - 3.5]) cube([1.5, 12, 4]);
         }
-        // Verstärkung unter der Mulde
+        // Verstärkung unter der Mulde (A) bzw. um das Kappenloch (A3)
         translate([ta_x, ta_y, H - 4]) cylinder(d = 24, h = 3);
         // Motortasche an der Rückwand
         rahmen(wand + tasche_l + 2, B - wand - motor_b - 1.5, motor_l + 1, motor_b + 1);
@@ -112,8 +128,10 @@ module schnitte() {
     oled_fenster(bx + oled_mitte_x, by + oled_mitte_y, H);
     usb_oeffnung(by + usb_mitte_y, z_pcb + pcb_d + usb_mitte_ueber_pcb);
     translate([bx + rst_x, by + rst_y, z_innen - 1]) cylinder(d = 2, h = wand + 2);
-    if (variante == "A") {
-        translate([ta_x, ta_y, H - wand]) cylinder(d = 22, h = wand + 1);
+    if (vA) {
+        if (variante == "A") translate([ta_x, ta_y, H - wand]) cylinder(d = 22, h = wand + 1);
+        // A3: kleine Fase am Lochrand
+        else translate([ta_x, ta_y, H - 0.5]) cylinder(d1 = kappe_loch, d2 = kappe_loch + 1.2, h = 0.51);
         translate([ta_x, ta_y, kA_flansch - 0.5]) cylinder(d = kappe_loch, h = H);
     } else {
         translate([L - wand - 1, t2_y, t2_z]) rotate([0, 90, 0]) cylinder(d = kappe_loch, h = wand + 6);
@@ -139,7 +157,7 @@ module vorne() difference() {
 
 // ---- Tasterkappe -----------------------------------------------------
 module kappe() {
-    if (variante == "A") {
+    if (vA) {
         difference() {
             union() {
                 translate([0, 0, kA_flansch]) cylinder(d = kappe_d, h = kA_oben - kA_flansch);
@@ -162,11 +180,11 @@ module kappe() {
 }
 // Drucklage: Oberseite (Fingerfläche) auf der Platte, Stiel oben
 module kappe_drucklage()
-    if (variante == "A") translate([0, 0, kA_oben]) rotate([180, 0, 0]) kappe();
+    if (vA) translate([0, 0, kA_oben]) rotate([180, 0, 0]) kappe();
     else translate([0, 0, k2_aussen]) rotate([0, 90, 0]) kappe();
 
 module kappe_einbaulage()
-    if (variante == "A") translate([ta_x, ta_y, 0]) kappe();
+    if (vA) translate([ta_x, ta_y, 0]) kappe();
     else translate([0, t2_y, t2_z]) kappe();
 
 // ---- Rückseiten: Clip oder Öse, gehalten von den Gehäuseschrauben ----
@@ -234,8 +252,8 @@ else if (teil == "zusammenbau") {
 } else {
     // Explosion
     // A: Kappe wird von innen eingesetzt (Flansch unter dem Muldenboden), daher zwischen Deckel und Board
-    color("#cfe3df") translate([0, 0, variante == "A" ? 50 : 30]) vorne();
-    color("#c62828") translate(variante == "A" ? [0, 0, 27] : [18, 0, 0]) kappe_einbaulage();
+    color("#cfe3df") translate([0, 0, vA ? 50 : 30]) vorne();
+    color("#c62828") translate(vA ? [0, 0, 27] : [18, 0, 0]) kappe_einbaulage();
     if (attrappen) translate([0, 0, 12]) attrappen();
     color("#e9f1ef") hinten();
     color("#9fc9c4") translate([0, 0, -15]) rueck();

@@ -13,6 +13,8 @@ for v in A A2; do
   ex sos-01/sos01.scad "sos01_${v}_kappe_kurz.stl" -D "variante=\"$v\"" -D 'teil="kappe"' -D 'kappe_korr=-0.2'
   ex sos-01/sos01.scad "sos01_${v}_kappe_lang.stl" -D "variante=\"$v\"" -D 'teil="kappe"' -D 'kappe_korr=0.2'
 done
+# A3: eigener Deckel; Boden und Kappen sind dieselben wie bei A
+ex sos-01/sos01.scad "sos01_A3_vorne.stl" -D 'variante="A3"' -D 'teil="vorne"'
 for t in vorne hinten fuss; do
   ex gateway/gateway.scad "gateway_${t}.stl" -D "teil=\"$t\"" -D 'puffer_akku=true'
 done
